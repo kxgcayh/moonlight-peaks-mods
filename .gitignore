@@ -1,0 +1,14 @@
+.DS_Store
+bin/
+obj/
+GameDir.local.props
+
+# Third-party Nexus downloads: local reference only, not redistributed
+**/extracted/
+**/original/
+*.zip
+*.7z
+*.rar
+
+# Mod media (Nexus page images): local only
+**/media/

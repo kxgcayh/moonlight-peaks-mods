@@ -1,0 +1,65 @@
+# Bahasa Indonesia
+
+> AI-generated mod. See the [AI disclosure](../README.md#ai-disclosure).
+
+Adds **Bahasa Indonesia** as a language in Settings and loads Indonesian translation packs. It is a hub: the base-game translation is one pack, and further packs (fixes, or text from other mods later) can be added as folders without code changes. Status: in development, not released.
+
+## Install
+
+Copy the `BahasaIndonesia` folder into `BepInEx/plugins/`, so you have:
+
+```text
+BepInEx/plugins/BahasaIndonesia/MoonlightPeaks.BahasaIndonesia.dll
+BepInEx/plugins/BahasaIndonesia/packs/base-game/pack.json
+BepInEx/plugins/BahasaIndonesia/packs/base-game/id.json
+```
+
+Start the game and pick **Bahasa Indonesia** under Settings > Gameplay > Language. Text that isn't translated yet shows in English. On a system set to Indonesian (`id-ID`), the game may pick it automatically on first launch.
+
+## Packs
+
+Each folder under `packs/` is one pack:
+- `pack.json`: `{"id", "name", "version", "priority", "gameVersion"}`. Packs apply in ascending priority; a higher priority overrides a lower one for the same key.
+- Any other `*.json`: `{"<localization key>": "teks"}`.
+- `_source-hashes.json` (optional): a short hash of the English text each line was translated from. Files starting with `_` are metadata, not text.
+
+Packs contain only Indonesian text keyed by the game's localization keys, never the game's English text.
+
+## After a game update
+
+The mod checks every line against the game's current English at startup:
+- New keys show English until a pack translates them.
+- A line whose English changed since it was translated shows English (set `General.UseOutdatedTranslations = true` to keep the old translation instead).
+- A line whose placeholders or tags (`{Player}`, `<name>`) no longer match always shows English, so text never breaks.
+- A pack made for another game version logs a warning.
+- If the game's localization code changed so the mod can't register the language safely (a patch fails to apply or a registration step fails), it undoes its steps and logs an error; the game keeps working in its own languages. A saved Indonesian choice then falls back to the system language or English.
+- If the game adds an official Indonesian language, the mod doesn't add a second one.
+
+`BepInEx/LogOutput.log` lists how many lines were skipped and why; `Debug.DumpSource` writes the key lists to `work/coverage.txt`.
+
+## Config
+
+`BepInEx/config/com.moonlightpeaks.bahasaindonesia.cfg`:
+- `General.PacksFolder`: pack folder, relative to `BepInEx/plugins` (default `BahasaIndonesia/packs`).
+- `General.UseOutdatedTranslations` (default `false`): keep translations whose English source changed in a game update.
+- `Debug.DumpSource` (default `false`): writes the game's English text to `BahasaIndonesia/work/source.en.json` plus a `coverage.txt` report. For translators only; don't redistribute the dump.
+
+## How it works
+
+At boot, after `LocalizationService.Initialize`, the mod copies the English `LanguageAsset`, gives it a fixed GUID and the code `id`/`id-ID`, and attaches a copy of the English translations with the pack text applied on top. It registers the copy in the asset registry (so the saved choice restores), in `LocalizationLibrary`'s language list, and in the Settings language list. Harmony prefixes on `LanguageAsset.LoadTranslations` / `UnloadTranslations` keep the in-memory translations attached.
+
+## Translating
+
+Style rules:
+- Address the player as **kamu**.
+- Keep character, place and creature names, and game-specific terms (Nokturna, Hellkitten); translate generic words.
+- Keep `{tokens}`, `<tags>`, input icons and line breaks exactly as in English.
+- Polish with the [humanizer-id](https://github.com/apissaj/humanizer-id) localization rules (`humanizer-id-terjemahan-lokalisasi`).
+
+## Build
+
+```sh
+dotnet build BahasaIndonesia/MoonlightPeaks.BahasaIndonesia.csproj -c Release
+```
+
+The build copies the DLL and `packs/` to `<GameDir>/BepInEx/plugins/BahasaIndonesia/`.

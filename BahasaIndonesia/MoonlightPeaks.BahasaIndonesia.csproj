@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>MoonlightPeaks.BahasaIndonesia</AssemblyName>
+    <RootNamespace>MoonlightPeaks.BahasaIndonesia</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GameManagedDir>$(GameDir)/Moonlight Peaks.app/Contents/Resources/Data/Managed</GameManagedDir>
+    <BepInExCoreDir>$(GameDir)/BepInEx/core</BepInExCoreDir>
+    <PluginsDir>$(GameDir)/BepInEx/plugins</PluginsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx & Harmony -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExCoreDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Game Assemblies -->
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameManagedDir)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Vampire.Runtime">
+      <HintPath>$(GameManagedDir)/Vampire.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="littlechickengamecompany.chicken-ui.runtime">
+      <HintPath>$(GameManagedDir)/littlechickengamecompany.chicken-ui.runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="littlechickengamecompany.chicken-utilities.runtime">
+      <HintPath>$(GameManagedDir)/littlechickengamecompany.chicken-utilities.runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Automatically copy built assembly to BepInEx plugins folder -->
+  <!-- Plugin DLL and packs go to BepInEx/plugins/BahasaIndonesia/ -->
+  <ItemGroup>
+    <PackFiles Include="packs/**/*.json" />
+  </ItemGroup>
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginsDir)/BahasaIndonesia" />
+    <Copy SourceFiles="@(PackFiles)" DestinationFolder="$(PluginsDir)/BahasaIndonesia/packs/%(RecursiveDir)" />
+    <Message Importance="High" Text="Copied $(TargetFileName) and packs to $(PluginsDir)/BahasaIndonesia" />
+  </Target>
+
+</Project>
