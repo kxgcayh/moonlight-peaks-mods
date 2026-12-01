@@ -31,7 +31,6 @@ namespace MoonlightPeaks.NightfallKit
             gameObject.AddComponent<SleepAnywhere>().Init(Config, Logger);
             var harmony = new Harmony(PluginGuid);
             PatchSafely(harmony, typeof(WriteFilePatch));
-            PatchSafely(harmony, typeof(FreezeWhilePrompting));
             Logger.LogInfo($"{PluginName} {PluginVersion} loaded.");
         }
 

@@ -69,7 +69,7 @@ namespace MoonlightPeaks.NightfallKit
                 "Turn into a bat before teleporting and back after arriving, even if you have not unlocked bat form yet. " +
                 "Only the look: your forms inventory is not changed.");
             _offerReturn = config.Bind(Section, "OfferReturn", true,
-                "After waking, ask whether to teleport back to the spot where you were. Indoor places return you to the last spot you stood outside.");
+                "After waking, ask whether to teleport back to the spot where you were. Works indoors and outdoors.");
             _key = config.Bind(Section, "Shortcut", new KeyboardShortcut(KeyCode.F5),
                 "Key that does the same as SleepNow (works without Mod Menu). Set to None to disable. Note: Quick Save also uses F5 by default.");
             _sleepNow.SettingChanged += (_, _) => { if (_sleepNow.Value) { _requested = true; _sleepNow.Value = false; } };
@@ -192,12 +192,13 @@ namespace MoonlightPeaks.NightfallKit
             }
             else
             {
-                bool outside = here.RoomType == RoomType.Outside;
-                ReturnTarget = outside ? here : _lastOutsideRoom;
+                // Return to the exact spot, indoors or out. Without a body position, fall back to the last outdoor spot.
                 var body = PlayerBody();
-                if (outside && body != null) { ReturnPos = body.position; ReturnDir = body.forward; }
-                else { ReturnPos = _lastOutsidePos; ReturnDir = _lastOutsideDir; }
+                if (body != null) { ReturnTarget = here; ReturnPos = body.position; ReturnDir = body.forward; }
+                else { ReturnTarget = _lastOutsideRoom; ReturnPos = _lastOutsidePos; ReturnDir = _lastOutsideDir; }
                 result = $"going home from {here.name}";
+                if (ReturnTarget == null && Instance._offerReturn.Value)
+                    Notify("Nightfall Kit: No spot to return to from here; the return trip will not be offered.");
                 Instance.StartCoroutine(Instance.GoHomeThenSleep());
             }
             Log.LogInfo($"Nightfall Kit: {result} (return target: {(ReturnTarget != null ? ReturnTarget.name : "none")}).");
@@ -381,6 +382,7 @@ namespace MoonlightPeaks.NightfallKit
             _handler = Answer;
             screen.PromptWidget.OnPromptClicked.AddListener(_handler);
             SleepAnywhere.PauseClock(true);
+            LockPlayer(true);
             IsOpen = true;
             _openedAt = Time.realtimeSinceStartup;
             SleepAnywhere.Log.LogInfo($"Asked: teleport back to {place} ({target.name})?");
@@ -417,19 +419,35 @@ namespace MoonlightPeaks.NightfallKit
             }
             _handler = null;
             SleepAnywhere.PauseClock(false);
+            LockPlayer(false);
         }
+
+        /// <summary>
+        /// Holds the player in PlayerDirectorState, the state GameDirectorStateMachine uses for its own dialogue
+        /// prompts (no walking, no interacting, no pickups), and returns to PlayerDefaultState afterwards.
+        /// </summary>
+        private static void LockPlayer(bool on)
+        {
+            try
+            {
+                if (!PlayerView.Exists || PlayerView.Instance.StateMachine == null) return;
+                var machine = PlayerView.Instance.StateMachine;
+                if (on) GotoPlayerState(machine, typeof(PlayerDirectorState));
+                else if (machine.CurrentState is PlayerDirectorState) GotoPlayerState(machine, typeof(PlayerDefaultState));
+            }
+            catch (Exception e) { SleepAnywhere.Log.LogWarning($"Could not {(on ? "lock" : "unlock")} the player: {e.Message}"); }
+        }
+
+        private static void GotoPlayerState(StateMachine machine, Type state) =>
+            typeof(StateMachine).GetMethods(BindingFlags.Instance | BindingFlags.Public)
+                .First(m => m.Name == "GotoState" && m.IsGenericMethodDefinition && m.GetParameters().Length == 1)
+                .MakeGenericMethod(state)
+                .Invoke(machine, new object[] { Array.Empty<object>() });
 
         private static string SafeName(RoomAsset room)
         {
             try { var n = room.GetRoomName(false); if (!string.IsNullOrWhiteSpace(n)) return n; } catch { }
             return room.name.Replace("Room_Exterior_", "").Replace("Room_Interior_", "");
         }
-    }
-
-    // While the return prompt is open, the player must not walk away from it.
-    [HarmonyPatch(typeof(PlayerMoveInDirectionState), "OnActiveUpdate")]
-    internal static class FreezeWhilePrompting
-    {
-        private static bool Prefix() => !ReturnPrompt.IsOpen;
     }
 }
