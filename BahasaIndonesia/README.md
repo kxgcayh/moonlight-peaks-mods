@@ -12,6 +12,7 @@ Copy the `BahasaIndonesia` folder into `BepInEx/plugins/`, so you have:
 BepInEx/plugins/BahasaIndonesia/MoonlightPeaks.BahasaIndonesia.dll
 BepInEx/plugins/BahasaIndonesia/packs/base-game/pack.json
 BepInEx/plugins/BahasaIndonesia/packs/base-game/id.json
+BepInEx/plugins/BahasaIndonesia/packs/jaksel/pack.json   (optional slang style, see General.Style)
 ```
 
 Start the game and pick **Bahasa Indonesia** under Settings > Gameplay > Language. Text that isn't translated yet shows in English. On a system set to Indonesian (`id-ID`), the game may pick it automatically on first launch.
@@ -19,7 +20,7 @@ Start the game and pick **Bahasa Indonesia** under Settings > Gameplay > Languag
 ## Packs
 
 Each folder under `packs/` is one pack:
-- `pack.json`: `{"id", "name", "version", "priority", "gameVersion"}`. Packs apply in ascending priority; a higher priority overrides a lower one for the same key.
+- `pack.json`: `{"id", "name", "version", "priority", "gameVersion", "style"}`. Packs apply in ascending priority; a higher priority overrides a lower one for the same key. A pack with a `style` loads only when `General.Style` selects it; a pack without one always loads.
 - Any other `*.json`: `{"<localization key>": "teks"}`.
 - `_source-hashes.json` (optional): a short hash of the English text each line was translated from. Files starting with `_` are metadata, not text.
 
@@ -41,6 +42,7 @@ The mod checks every line against the game's current English at startup:
 
 `BepInEx/config/com.moonlightpeaks.bahasaindonesia.cfg`:
 - `General.PacksFolder`: pack folder, relative to `BepInEx/plugins` (default `BahasaIndonesia/packs`).
+- `General.Style` (default `Standard`): `Standard` uses the base translation only. `Jaksel` adds the South Jakarta slang pack (`packs/jaksel`) for dialogue; other text stays standard. The choices come from the installed packs' `style` fields. Restart the game after changing it.
 - `General.UseOutdatedTranslations` (default `false`): keep translations whose English source changed in a game update.
 - `Debug.DumpSource` (default `false`): writes the game's English text to `BahasaIndonesia/work/source.en.json` plus a `coverage.txt` report. For translators only; don't redistribute the dump.
 

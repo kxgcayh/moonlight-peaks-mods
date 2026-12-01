@@ -21,6 +21,7 @@ namespace MoonlightPeaks.BahasaIndonesia
         internal static string PluginFolder { get; private set; } = null!;
 
         public static ConfigEntry<string> PacksFolder { get; private set; } = null!;
+        public static ConfigEntry<string> Style { get; private set; } = null!;
         public static ConfigEntry<bool> DumpSource { get; private set; } = null!;
         public static ConfigEntry<bool> UseOutdatedTranslations { get; private set; } = null!;
         public static ConfigEntry<bool> SimulateRegistrationFailure { get; private set; } = null!;
@@ -38,6 +39,15 @@ namespace MoonlightPeaks.BahasaIndonesia
             PacksFolder = Config.Bind(
                 "General", "PacksFolder", Path.Combine("BahasaIndonesia", "packs"),
                 "Folder with translation packs (<pack>/*.json), relative to BepInEx/plugins (or absolute).");
+            // Choices come from the "style" of the installed packs (e.g. Jaksel), so a new style needs no code change.
+            var styles = new System.Collections.Generic.List<string> { PackLoader.StandardStyle };
+            styles.AddRange(PackLoader.FindStyles(ResolvePacksFolder()));
+            Style = Config.Bind(
+                "General", "Style", PackLoader.StandardStyle,
+                new ConfigDescription(
+                    "Translation style. Standard: the base translation only. Other styles (e.g. Jaksel) add their pack " +
+                    "on top; lines it doesn't cover stay Standard. Restart the game after changing it.",
+                    new AcceptableValueList<string>(styles.ToArray())));
             UseOutdatedTranslations = Config.Bind(
                 "General", "UseOutdatedTranslations", false,
                 "After a game update, keep showing translations whose English text has changed. " +

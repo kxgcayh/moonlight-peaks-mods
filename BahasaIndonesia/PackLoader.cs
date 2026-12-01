@@ -9,7 +9,8 @@ namespace MoonlightPeaks.BahasaIndonesia
 {
     /// <summary>
     /// Reads translation packs. Each pack is a folder with:
-    /// - pack.json: {"id","name","version","priority","gameVersion"} (optional)
+    /// - pack.json: {"id","name","version","priority","gameVersion","style"} (optional). A pack with a "style"
+    ///   (e.g. "Jaksel") loads only when General.Style selects it; a pack without one always loads.
     /// - any *.json: {"key": "teks"}
     /// - _source-hashes.json (optional): {"key": "&lt;sha1 of the English text, first 12 hex&gt;"}, so a line whose
     ///   English changed in a game update can be detected. Files starting with "_" are metadata, not text.
@@ -23,6 +24,7 @@ namespace MoonlightPeaks.BahasaIndonesia
             public string Version = "";
             public string GameVersion = "";
             public int Priority;
+            public string Style = "";
             public string Folder = "";
         }
 
@@ -35,7 +37,21 @@ namespace MoonlightPeaks.BahasaIndonesia
 
         public static List<Pack> LoadedPacks { get; } = new List<Pack>();
 
-        public static Dictionary<string, Entry> Load(string packsFolder)
+        public const string StandardStyle = "Standard";
+
+        /// <summary>Style names declared by the packs in the folder, for the config's list of choices.</summary>
+        public static List<string> FindStyles(string packsFolder)
+        {
+            if (!Directory.Exists(packsFolder)) return new List<string>();
+            return Directory.GetDirectories(packsFolder)
+                .Select(d => ReadManifest(d).Style)
+                .Where(s => s.Length > 0 && !s.Equals(StandardStyle, StringComparison.OrdinalIgnoreCase))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(s => s, StringComparer.Ordinal)
+                .ToList();
+        }
+
+        public static Dictionary<string, Entry> Load(string packsFolder, string style)
         {
             var result = new Dictionary<string, Entry>(StringComparer.Ordinal);
             LoadedPacks.Clear();
@@ -46,7 +62,15 @@ namespace MoonlightPeaks.BahasaIndonesia
             }
 
             foreach (var dir in Directory.GetDirectories(packsFolder))
-                LoadedPacks.Add(ReadManifest(dir));
+            {
+                var pack = ReadManifest(dir);
+                if (pack.Style.Length > 0 && !pack.Style.Equals(style, StringComparison.OrdinalIgnoreCase))
+                {
+                    BahasaIndonesiaPlugin.Logger.LogInfo($"Pack '{pack.Id}' (style {pack.Style}) skipped: General.Style is {style}.");
+                    continue;
+                }
+                LoadedPacks.Add(pack);
+            }
 
             foreach (var pack in LoadedPacks.OrderBy(p => p.Priority).ThenBy(p => p.Id, StringComparer.Ordinal))
             {
@@ -104,6 +128,7 @@ namespace MoonlightPeaks.BahasaIndonesia
                 pack.Version = (string?)o["version"] ?? "";
                 pack.GameVersion = (string?)o["gameVersion"] ?? "";
                 pack.Priority = (int?)o["priority"] ?? 0;
+                pack.Style = ((string?)o["style"] ?? "").Trim();
             }
             catch (Exception e)
             {

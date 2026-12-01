@@ -1,0 +1,8 @@
+{
+  "id": "jaksel",
+  "name": "Moonlight Peaks (Jaksel style)",
+  "version": "0.1.0",
+  "priority": 10,
+  "gameVersion": "1.3.9",
+  "style": "Jaksel"
+}

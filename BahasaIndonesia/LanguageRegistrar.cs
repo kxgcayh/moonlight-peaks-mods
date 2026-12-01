@@ -64,7 +64,7 @@ namespace MoonlightPeaks.BahasaIndonesia
                 var englishText = english.TranslationCollection?.Translations;
                 if (englishText == null || englishText.Count == 0) { Fail("English translations could not be loaded"); return; }
 
-                var packs = PackLoader.Load(BahasaIndonesiaPlugin.ResolvePacksFolder());
+                var packs = PackLoader.Load(BahasaIndonesiaPlugin.ResolvePacksFolder(), BahasaIndonesiaPlugin.Style.Value);
                 WarnOnVersionMismatch();
                 var applied = Validate(englishText, packs, out var stats);
                 if (BahasaIndonesiaPlugin.DumpSource.Value) Dump(englishText, packs, stats);
