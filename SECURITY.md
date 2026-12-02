@@ -1,38 +1,34 @@
 # Security and privacy
 
-## What the released mods do not do
+This page covers the mods published on Nexus Mods:
 
-Every mod published on Nexus Mods from this repository:
+- [FastLaunch](https://www.nexusmods.com/moonlightpeaks/mods/158)
+- [NightfallKit](https://www.nexusmods.com/moonlightpeaks/mods/159)
+- [PortraitPackLoader](https://www.nexusmods.com/moonlightpeaks/mods/157)
 
-- makes **no network connections**: no web requests, no sockets, no telemetry or analytics;
-- starts **no other programs**;
-- loads **no code from downloaded or embedded bytes**;
-- reads **no registry keys or environment variables**;
-- modifies **no game files on disk**: patches are applied in memory at runtime through BepInEx + Harmony.
+Other folders in this repository are in development or are local tools, and this page makes no promises about them.
+
+## What they do not do
+
+- They make **no network connections**: no web requests, no sockets, no telemetry or analytics.
+- They start **no other programs**.
+- They load **no code from downloaded or embedded bytes**.
+- They read **no registry keys or environment variables**.
+- They modify **no game files on disk**. Patches are applied in memory at runtime through BepInEx + Harmony.
 
 Each release ships only the mod's own DLL and its own content files. You can build the same DLL from the source in this repository.
 
-## Files the mods write
+## Files they write
 
 Besides its BepInEx config file in `BepInEx/config/`, each mod writes only these files:
 
-| Mod | Writes | When |
-| --- | --- | --- |
-| BahasaIndonesia | `BepInEx/plugins/BahasaIndonesia/work/` | Only when `Debug.DumpSource` is on |
-| LaunchTimer | `BepInEx/LaunchTimer/latest.log` | Every launch |
-| NightfallKit | `BepInEx/NightfallKit/SaveBackups/` | Save backups |
-| OptInGenderCreation | `BepInEx/config/OptInGenderCreation.*.tsv` | Style list and catalog |
-| PortraitPackLoader | `DetectedPortraitKeys.txt` next to the portrait packs folder | Key dump |
-| SaveInfo | `save_info.txt` in each game save folder | When a save is loaded; it never overwrites a file it did not create |
-| FastLaunch, GraphicsTweaks, HairstyleLoader, SkipIntro, WolfCutHair | nothing | |
+- **FastLaunch:** nothing.
+- **NightfallKit:** save backups in `BepInEx/NightfallKit/SaveBackups/`.
+- **PortraitPackLoader:** a key dump, `DetectedPortraitKeys.txt`, next to the portrait packs folder.
 
 ## Not released: GameBridge
 
-[`GameBridge`](./GameBridge/) is a development tool and is never published on Nexus. It opens a Unix socket at `/tmp/moonlight-gamebridge-<uid>/bridge.sock` (folder mode `0700`, socket mode `0600`, so only your user account can connect) and answers two requests, `state` and `screenshot`, for the local game-observer MCP. It is not reachable over the network. Don't install it unless you use that tooling.
-
-## HairstyleLoader creator kit
-
-The Blender add-on in `HairstyleLoader/kit/` runs only inside Blender. When exporting, it starts a headless copy of your own Blender (`bpy.app.binary_path`) on a temporary copy of the `.blend` file, then deletes the copy. `build_addon.sh` downloads Pillow 13.0.0 from PyPI at build time; the add-on itself makes no network requests.
+[`GameBridge`](./GameBridge/) is a development tool and is never published. It opens a Unix socket that only your user account can connect to, for local debugging tools. It is not reachable over the network.
 
 ## Reporting a problem
 
