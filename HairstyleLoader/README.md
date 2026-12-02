@@ -60,38 +60,11 @@ A pack is a folder with these files:
 
 | File | Required | What it is |
 | --- | --- | --- |
-| `pack.json` | Yes | The pack's name and ID (see below) |
-| `hair.mesh` | Yes | The hairstyle model, written by the Blender exporter in `kit/` |
+| `pack.json` | Yes | The pack's name, ID and Hair Colors |
+| `hair.mesh` | Yes | The hairstyle model |
 | `icon.png` | No | Square thumbnail with a transparent background, up to 2 MB |
 
-### `pack.json`
-
-```json
-{
-  "format": 1,
-  "id": "35e517d0-9742-4657-82bd-6d0f6bda1a0a",
-  "displayName": "Example Hair",
-  "colors": [
-    { "name": "Auburn", "color": "#8C3A22" },
-    { "name": "Platinum", "color": "#E3DCCB" }
-  ]
-}
-```
-
-| Field | What to put |
-| --- | --- |
-| `format` | Always `1` |
-| `id` | A new random UUID for your hairstyle. Generate one with `uuidgen` in a terminal or any online UUID generator. **Never change it after release**: the game uses it to keep track of the hairstyle. |
-| `displayName` | The name players see |
-| `colors` | Optional. The **Hair Color** choices for this style, up to 15, listed after **Original**. Without it, players get Black, Dark Brown, Chestnut, Auburn, Blonde and Silver. |
-
-Each color has:
-
-- `name`: the label players see.
-- `color`: a hex code such as `#8C3A22`. The hair's overall color becomes this color; the light and dark strands painted in the model keep their contrast. Use a fairly mid-tone color; it's the average, not the highlight.
-- `id` (optional): keeps players' choice when you rename a color later. Without it the name is the ID, so **renaming a color resets it** for players who picked it.
-
-Older packs may also have a `prefab` field. It's ignored.
+The Blender add-on below writes all three for you. Making them by hand or from a terminal is covered after it, in [Command line and file reference](#command-line-and-file-reference).
 
 ### The Blender add-on
 
@@ -125,7 +98,64 @@ The settings are saved in your `.blend` file, so later exports update the same p
 
 [Wolf Cut](../WolfCutHair/README.md#for-creators-change-the-hairstyle) is a finished example. Its `.blend` already has its pack settings, so **Export Pack** rebuilds it.
 
-### Command line (optional)
+### Icon style
+
+The add-on makes `icon.png` when you export (**Make icon**, with the camera **Angle** and **Height**), in the game's icon style and on a painted bare purple head, so you don't need any game files. To paint an icon by hand instead, match that style.
+
+The game's own hairstyle icons are hand-painted, not screenshots or renders, and all 40 share one look:
+
+- **Size:** 256×253 pixels, PNG with a transparent background. Any square-ish size works, but this matches the game.
+- **Hair color:** paint the hair in the shared copper-brown, whatever color the style really is. The game's icons don't change color with the Hair Color option. Roughly: shadow `#7c4a3e`, mid `#9c6a5c`, light `#b88273`, highlight `#d4a698`.
+- **Shading:** a few flat tone bands with glossy streaks, not smooth gradients.
+- **Outline:** dark brown (about `#6c3c30`), 2–3 px around the outside, with thinner lines between locks.
+- **Head:** the hair sits on a bare, translucent purple head with faint stars, seen from the front-side and slightly above. The head should stay clearly visible.
+- **Framing:** a bust shot. Long hair is cut off around the chin line, so the head and crown fill the tile.
+
+### Testing your pack
+
+1. Install it under `Packs/` and restart the game.
+2. Select it in **Hairstyle** and check the thumbnail, the color options, the scalp fit, and clipping while the character stands idle and turns.
+3. In `BepInEx/LogOutput.log`, look for `Loaded mesh hairstyle '<name>'` and `Registered wardrobe hairstyle '<name>'`. The `bound ... meshes` line ends with `sway=hair_ponytail chains` when the sway is active. A line saying `using static hair because ...` means the hair won't follow animation, and the line gives the reason.
+4. On a test save, check that you can equip the style, switch back to a game hairstyle, and reload the save with your style equipped.
+
+### Publishing
+
+Share the pack folder and list Hairstyle Loader as a requirement. Keep the same `id` in every update.
+
+## Command line and file reference
+
+You don't need this section if you use the add-on.
+
+### `pack.json`
+
+```json
+{
+  "format": 1,
+  "id": "35e517d0-9742-4657-82bd-6d0f6bda1a0a",
+  "displayName": "Example Hair",
+  "colors": [
+    { "name": "Auburn", "color": "#8C3A22" },
+    { "name": "Platinum", "color": "#E3DCCB" }
+  ]
+}
+```
+
+| Field | What to put |
+| --- | --- |
+| `format` | Always `1` |
+| `id` | A new random UUID for your hairstyle. Generate one with `uuidgen` in a terminal or any online UUID generator. **Never change it after release**: the game uses it to keep track of the hairstyle. |
+| `displayName` | The name players see |
+| `colors` | Optional. The **Hair Color** choices for this style, up to 15, listed after **Original**. Without it, players get Black, Dark Brown, Chestnut, Auburn, Blonde and Silver. |
+
+Each color has:
+
+- `name`: the label players see.
+- `color`: a hex code such as `#8C3A22`. The hair's overall color becomes this color; the light and dark strands painted in the model keep their contrast. Use a fairly mid-tone color; it's the average, not the highlight.
+- `id` (optional): keeps players' choice when you rename a color later. Without it the name is the ID, so **renaming a color resets it** for players who picked it.
+
+Older packs may also have a `prefab` field. It's ignored.
+
+### Command line
 
 For scripting or batch builds, [`kit/`](kit/) has the same steps as scripts:
 
@@ -143,24 +173,11 @@ For scripting or batch builds, [`kit/`](kit/) has the same steps as scripts:
   --python kit/export_hair_mesh.py -- --collection Hair --output MyHair/hair.mesh
 ```
 
-`hair_tools.py` changes your model, so save a copy first and run each option once. With the command line you write `pack.json` yourself (see above).
-
-### Icon style
-
-The game's own hairstyle icons are hand-painted, not screenshots or renders, and all 40 share one look. To make your icon blend in:
-
-- **Size:** 256×253 pixels, PNG with a transparent background. Any square-ish size works, but this matches the game.
-- **Hair color:** paint the hair in the shared copper-brown, whatever color the style really is. The game's icons don't change color with the Hair Color option. Roughly: shadow `#7c4a3e`, mid `#9c6a5c`, light `#b88273`, highlight `#d4a698`.
-- **Shading:** a few flat tone bands with glossy streaks, not smooth gradients.
-- **Outline:** dark brown (about `#6c3c30`), 2–3 px around the outside, with thinner lines between locks.
-- **Head:** the hair sits on a bare, translucent purple head with faint stars, seen from the front-side and slightly above. The head should stay clearly visible.
-- **Framing:** a bust shot. Long hair is cut off around the chin line, so the head and crown fill the tile.
+`hair_tools.py` changes your model, so save a copy first and run each option once. With the command line you write `pack.json` yourself (see [`pack.json`](#packjson)).
 
 ### Making the icon
 
-The add-on makes the icon when you export (**Make icon**, with the camera **Angle** and **Height**). It renders the hair in the style above on a painted bare purple head like the game's, so you don't need any game files. You can also paint the icon by hand.
-
-From the command line instead: install Pillow once (`python3 -m pip install pillow`), then render and compose:
+The add-on makes the icon when you export. From the command line instead: install Pillow once (`python3 -m pip install pillow`), then render and compose:
 
 ```sh
 mkdir -p icon-work
@@ -189,17 +206,6 @@ What Hairstyle Loader does with this:
 - **There's a fallback.** If a character's skeleton lacks the chains, the hair falls back to a rigid head, neck and upper-back binding, and the log says `no hair_ponytail chains, so no sway`.
 
 Styles shaped very differently from Wolf Cut, for example side ponytails or buns, may need different weights. The logic is in [`HairRigModifier.cs`](HairRigModifier.cs).
-
-### Testing your pack
-
-1. Install it under `Packs/` and restart the game.
-2. Select it in **Hairstyle** and check the thumbnail, the color options, the scalp fit, and clipping while the character stands idle and turns.
-3. In `BepInEx/LogOutput.log`, look for `Loaded mesh hairstyle '<name>'` and `Registered wardrobe hairstyle '<name>'`. The `bound ... meshes` line ends with `sway=hair_ponytail chains` when the sway is active. A line saying `using static hair because ...` means the hair won't follow animation, and the line gives the reason.
-4. On a test save, check that you can equip the style, switch back to a game hairstyle, and reload the save with your style equipped.
-
-### Publishing
-
-Share the pack folder and list Hairstyle Loader as a requirement. Keep the same `id` in every update.
 
 ## For developers
 
