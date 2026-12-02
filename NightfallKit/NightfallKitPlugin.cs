@@ -16,7 +16,7 @@ namespace MoonlightPeaks.NightfallKit
     {
         public const string PluginGuid = "com.moonlightpeaks.nightfallkit";
         public const string PluginName = "Nightfall Kit";
-        public const string PluginVersion = "0.1.0";
+        public const string PluginVersion = "0.1.1";
 
         private static readonly string[] ReplacedPlugins = { "com.moonlightpeaks.pocketcoffin", "com.moonlightpeaks.savecrypt" };
 

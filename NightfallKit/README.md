@@ -42,5 +42,5 @@ Build and deploy with `dotnet build NightfallKit`. Restart the game after buildi
 
 ## Changelog
 
-- **Unreleased**: the return prompt now locks the player (no walking or interacting) the way game dialogue does; return trips from indoor places go back to that exact indoor spot instead of the last outdoor one.
+- **0.1.1**: the return prompt now locks the player (no walking or interacting) the way game dialogue does; return trips from indoor places go back to that exact indoor spot instead of the last outdoor one.
 - **0.1.0** (first release): Sleep Anywhere (F5, bat transition, return trip) and Save Backups (automatic backups, restore at launch). Replaces Pocket Coffin and Save Crypt.
