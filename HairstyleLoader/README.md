@@ -93,49 +93,57 @@ Each color has:
 
 Older packs may also have a `prefab` field. It's ignored.
 
-### The creator kit
+### The Blender add-on
 
-Everything you need besides Blender is in [`kit/`](kit/). Copy the folder wherever you work.
+The easiest way to make a pack is the **MoonlightPeaks Hairstyle Pack** add-on for [Blender](https://www.blender.org/download/) 4.2 or newer (tested with 5.3). It writes `pack.json`, `hair.mesh` and `icon.png` for you, with no terminal.
 
-| File | What it's for |
-| --- | --- |
-| `template.blend` | A starting file: a **Hair** collection with a starter cap to reshape or replace, and a **Reference (not exported)** collection with a wireframe of the player's head |
-| `export_hair_mesh.py` | Writes `hair.mesh` from a collection |
-| `hair_tools.py` | Optional fitting helpers: push hair out from under the ears, and add an underlayer at the nape |
-| `render_icon.py`, `compose_icon.py` | Make `icon.png` in the game's style (see [Making the icon](#making-the-icon)) |
+**Install it (once):**
 
-### Making the model
+1. Download the add-on zip for your computer from the Hairstyle Loader release: `hairstyle_pack-<version>-macos_arm64.zip` (Apple Silicon Mac), `-macos_x64` (Intel Mac), `-windows_x64` or `-linux_x64`. Don't unzip it.
+2. In Blender, open **Edit > Preferences > Get Extensions**, click the **⌄** menu at the top right, choose **Install from Disk…**, and pick the zip.
+3. Optional: in the add-on's preferences, set **Packs folder** to the game's `BepInEx/plugins/HairstyleLoader/Packs` folder. Exports then install straight into the game.
 
-You need [Blender](https://www.blender.org/download/) (tested with 5.3). The commands are for macOS; on Windows, run `blender.exe` from Blender's install folder instead.
+**Make a hairstyle:**
 
-**1. Start from the template.** Copy `kit/template.blend`, rename it, and open it. Model your hair in the **Hair** collection, around the reference head:
+1. Open a new Blender file and press **N** in the 3D Viewport. Open the **Hairstyle** tab.
+2. Click **Add Head and Starter Hair**. You get a wireframe **reference head** and a **Hair** collection with a starter cap.
+3. Model your hair in the **Hair** collection, around the head (see [Modelling tips](#modelling-tips)). Delete or reshape the starter cap.
+4. Optional, under **Fit**: **Cover Ears** pushes hair out from under the ears, and **Add Nape Shell** adds a smooth layer at the back so no scalp shows between locks. Use each once; **Ctrl+Z** undoes them.
+5. Under **Pack**, enter the **Name** players see. An **ID** is created on the first export. Keep it: the game uses it to remember the hairstyle in saves.
+6. Optional: add **Hair Colors** with **+**. Each has a name and a color. Leave the list empty to give players the default colors.
+7. Click **Export Pack**. It writes a folder named after the hairstyle into the Packs folder, with the icon. Restart the game and [test it](#testing-your-pack).
 
-- **Pieces:** use as many meshes as you like (up to 256, each up to 100,000 vertices). Every mesh in **Hair** is exported, hidden ones too, with modifiers applied. Keep helpers in other collections.
-- **Orientation and size:** Z is up and the face looks toward −Y, as in the template. One Blender unit is one game unit. The head spans about z 0.72–1.31 and x ±0.35 including the ears.
+The settings are saved in your `.blend` file, so later exports update the same pack. Export refuses if another pack in the Packs folder already has the same ID, for example after copying a `.blend`. Click the refresh button next to **ID** to give a new hairstyle its own ID.
+
+### Modelling tips
+
+- **Size and direction:** Z is up and the face looks toward −Y, as with the reference head. One Blender unit is one game unit. The head spans about z 0.72–1.31 and x ±0.35 including the ears.
+- **Pieces:** use as many meshes as you like (up to 256, each up to 100,000 vertices). Every mesh in the Hair collection is exported, hidden ones too, with modifiers applied. Keep helpers in other collections.
 - **Colors:** every mesh needs a color attribute, painted the way the hair should look with **Original** (strand gradients, darker roots, highlights). The active attribute is exported. Players' Hair Color choices recolor it but keep that shading.
+- **Fit:** check the hairline, temples, and back of the neck from several angles, and leave room around the collar and shoulders for long hair. Compare with a game hairstyle in game.
+- **Movement:** long hair sways with the idle animation by itself. See [How hair movement works](#how-hair-movement-works).
 
-**2. Optional: fit helpers.** If side hair runs through the ears, or scalp shows between locks at the back, `hair_tools.py` can fix it. Save a copy first, because the changes are made in your model:
+[Wolf Cut](../WolfCutHair/README.md#for-creators-change-the-hairstyle) is a finished example. Its `.blend` already has its pack settings, so **Export Pack** rebuilds it.
+
+### Command line (optional)
+
+For scripting or batch builds, [`kit/`](kit/) has the same steps as scripts:
+
+| File | What it does |
+| --- | --- |
+| `export_hair_mesh.py` | Writes `hair.mesh` from a collection |
+| `hair_tools.py` | `--cover-ears` and `--nape-shell`, like the Fit buttons |
+| `render_icon.py`, `compose_icon.py` | Make `icon.png` (see [Making the icon](#making-the-icon)) |
+| `hairstyle_pack/` | The add-on's source. `template.blend` inside it is the starting file. |
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background my-hair.blend --python-exit-code 1 \
   --python kit/hair_tools.py -- --collection Hair --cover-ears --nape-shell --save
-```
-
-Use either option on its own if you only need one, and run each only once. `--cover-ears` lifts hair over the ears, as with an ear-covering cut. `--nape-shell` adds a smooth layer behind the ears and at the nape, colored from the nearest hair, like the layer under the game's long hairstyles. Open the file afterwards and check it.
-
-**3. Export.**
-
-```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background my-hair.blend --python-exit-code 1 \
   --python kit/export_hair_mesh.py -- --collection Hair --output MyHair/hair.mesh
 ```
 
-It prints how many meshes and vertices it wrote. Put `hair.mesh` next to your `pack.json`, install the folder under `Packs/`, and [test it](#testing-your-pack).
-
-[Wolf Cut](../WolfCutHair/README.md#for-creators-change-the-hairstyle) is a finished example made with this kit. Also keep in mind:
-
-- **Fit:** use the reference head, and compare with a game hairstyle in game. Check the hairline, temples, and back of the neck from several angles, and leave room around the collar and shoulders for long hair.
-- **Movement:** the loader makes long hair sway with the idle animation by itself. See [How hair movement works](#how-hair-movement-works).
+`hair_tools.py` changes your model, so save a copy first and run each option once. With the command line you write `pack.json` yourself (see above).
 
 ### Icon style
 
@@ -150,11 +158,9 @@ The game's own hairstyle icons are hand-painted, not screenshots or renders, and
 
 ### Making the icon
 
-The kit renders the hair in the style above and places it on a painted bare purple head like the game's. You don't need any game files. You can also paint the icon by hand.
+The add-on makes the icon when you export (**Make icon**, with the camera **Angle** and **Height**). It renders the hair in the style above on a painted bare purple head like the game's, so you don't need any game files. You can also paint the icon by hand.
 
-**1. Install Pillow** (a Python image library), once: `python3 -m pip install pillow`.
-
-**2. Render and compose:**
+From the command line instead: install Pillow once (`python3 -m pip install pillow`), then render and compose:
 
 ```sh
 mkdir -p icon-work
@@ -165,7 +171,7 @@ python3 kit/compose_icon.py icon-work MyHair/icon.png
 
 To compare with the game's own icons, export one (for example `Icon_Hair_14`) with an asset viewer such as [AssetStudio](https://github.com/Perfare/AssetStudio), and add its path as a third argument to `compose_icon.py`. It then writes `icon-work/preview.png` with both side by side. Don't put the game's files in your pack.
 
-**3. Adjust if needed.** `render_icon.py` takes `--yaw` (camera angle around the head, default `-60`) and `--pitch` (degrees above eye level, default `12`). `--head-radius`, `--head-y` and `--head-z` place the hidden head the hair sits on; the defaults match the template's head. Colors, outline thickness and the head's look are at the top of the two scripts.
+`render_icon.py` takes `--yaw` (camera angle around the head, default `-60`) and `--pitch` (degrees above eye level, default `12`). `--head-radius`, `--head-y` and `--head-z` place the hidden head the hair sits on; the defaults match the template's head. Colors, outline thickness and the head's look are at the top of `hairstyle_pack/icon_render.py` and `icon_compose.py`.
 
 ### How hair movement works
 
@@ -204,6 +210,14 @@ dotnet build HairstyleLoader
 ```
 
 This builds `HairstyleLoader.dll` and copies it to `<GameDir>/BepInEx/plugins/HairstyleLoader/`. `<GameDir>` comes from `GameDir.local.props`; see the [mods README](../README.md). Restart the game to load the new build.
+
+To build the Blender add-on zips (one per platform, with Pillow bundled) into `kit/dist/`:
+
+```sh
+bash HairstyleLoader/kit/build_addon.sh
+```
+
+Attach them to each release. `kit/dist/` and the downloaded wheels are gitignored.
 
 How colors are drawn: URP Lit, the game's shader, ignores vertex colors. So `MeshPack.cs` gives every triangle its own 2×2 block in a half-float texture holding its three vertex colors, and the triangle's UVs sample that block. Bilinear filtering then reproduces the vertex color blend exactly, with no custom shader. A Hair Color choice tints the material by `target ÷ average vertex color` (see `HairColors.cs`).
 

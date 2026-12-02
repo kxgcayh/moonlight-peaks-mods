@@ -1,0 +1,27 @@
+schema_version = "1.0.0"
+
+id = "hairstyle_pack"
+version = "0.1.0"
+name = "MoonlightPeaks Hairstyle Pack"
+tagline = "Make Hairstyle Loader packs for Moonlight Peaks"
+maintainer = "kxgcayh"
+type = "add-on"
+tags = ["Import-Export"]
+
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+platforms = ["macos-arm64", "macos-x64", "windows-x64", "linux-x64"]
+# Pillow for the icon; build_addon.sh downloads these.
+wheels = [
+  "./wheels/pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+  "./wheels/pillow-13.0.0-cp313-cp313-macosx_10_13_x86_64.whl",
+  "./wheels/pillow-13.0.0-cp313-cp313-win_amd64.whl",
+  "./wheels/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+]
+
+[permissions]
+files = "Write hairstyle packs and icons to the folder you choose"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "*.blend1"]

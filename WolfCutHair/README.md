@@ -57,7 +57,7 @@ Only needed if you want to edit the hair shape. Players can skip this section.
 ### What you need
 
 - [Blender](https://www.blender.org/download/) (tested with 5.3)
-- A terminal. The commands below are for macOS.
+- The **MoonlightPeaks Hairstyle Pack** add-on for Blender (see [The Blender add-on](../HairstyleLoader/README.md#the-blender-add-on)), or a terminal for the command-line route.
 
 ### Step 1: Edit the hair in Blender
 
@@ -70,9 +70,11 @@ Keep the side layers outside the ears. Longer wolf cuts cover the ears, and so d
 
 The model was fitted to the player once: `fit_tools.py` reshaped it, then the kit's `hair_tools.py --cover-ears --nape-shell` lifted it over the ears and added the shell. The shape before fitting is `wolf-cut-authoring.blend`. You don't need either for normal edits.
 
-### Step 2: Export `hair.mesh`
+### Step 2: Export
 
-Open a terminal in this repository's `mods` folder and run:
+**With the add-on:** in the 3D Viewport press **N**, open the **Hairstyle** tab, and click **Export Pack**. `wolf-cut.blend` already holds the pack settings: the name, the ID and the 9 Hair Colors. It writes `WolfCut/` (with `pack.json`, `hair.mesh` and `icon.png`) into your Packs folder. To update this repository's copy, set **Packs folder** to `WolfCutHair` and rename the exported `WolfCut` folder to `pack`, or copy the three files over.
+
+**From a terminal** (only `hair.mesh`), in this repository's `mods` folder:
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background WolfCutHair/blender/wolf-cut.blend \
@@ -80,7 +82,7 @@ Open a terminal in this repository's `mods` folder and run:
   --collection "Loose wolf cut" --output "$PWD/WolfCutHair/pack/hair.mesh"
 ```
 
-It should print `Wrote 45 meshes, ... vertices` (44 pieces plus the nape shell). The exporter is Hairstyle Loader's [Blender exporter](../HairstyleLoader/README.md#making-the-model), so you don't need Unity.
+It should print `Wrote 45 meshes, ... vertices` (44 pieces plus the nape shell).
 
 ### Step 3: Test
 
@@ -88,7 +90,7 @@ Install the pack as described in [Install](#install), restart the game, and chec
 
 ### Optional: make the icon
 
-`pack/icon.png` was made with the kit's icon scripts; see [Making the icon](../HairstyleLoader/README.md#making-the-icon). Run from this mod's folder (`WolfCutHair`):
+The add-on's **Export Pack** makes the icon too. From a terminal instead (see [Making the icon](../HairstyleLoader/README.md#making-the-icon)), run from this mod's folder (`WolfCutHair`):
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background blender/wolf-cut.blend \
