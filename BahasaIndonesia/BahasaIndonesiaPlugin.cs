@@ -36,30 +36,36 @@ namespace MoonlightPeaks.BahasaIndonesia
             Logger = base.Logger;
             PluginFolder = Path.Combine(Paths.PluginPath, "BahasaIndonesia");
 
+            // Mod Menu shows the ModMenu.Label/Section tags; the config keys stay English so existing .cfg files keep working.
             PacksFolder = Config.Bind(
                 "General", "PacksFolder", Path.Combine("BahasaIndonesia", "packs"),
-                "Folder with translation packs (<pack>/*.json), relative to BepInEx/plugins (or absolute).");
+                Menu("Folder berisi paket terjemahan (<paket>/*.json), relatif terhadap BepInEx/plugins (atau path absolut).",
+                    "Folder paket terjemahan", "Umum"));
             // Choices come from the "style" of the installed packs (e.g. Jaksel), so a new style needs no code change.
             var styles = new System.Collections.Generic.List<string> { PackLoader.StandardStyle };
             styles.AddRange(PackLoader.FindStyles(ResolvePacksFolder()));
             Style = Config.Bind(
                 "General", "Style", PackLoader.StandardStyle,
-                new ConfigDescription(
-                    "Translation style. Standard: the base translation only. Other styles (e.g. Jaksel) add their pack " +
-                    "on top; lines it doesn't cover stay Standard. Restart the game after changing it.",
-                    new AcceptableValueList<string>(styles.ToArray())));
+                Menu("Gaya terjemahan. Standard: hanya terjemahan dasar. Gaya lain (mis. Jaksel) menambahkan paketnya " +
+                    "di atas terjemahan dasar; baris yang tidak tercakup tetap Standard. Mulai ulang game setelah mengubahnya.",
+                    "Gaya bahasa", "Umum", new AcceptableValueList<string>(styles.ToArray())));
             UseOutdatedTranslations = Config.Bind(
                 "General", "UseOutdatedTranslations", false,
-                "After a game update, keep showing translations whose English text has changed. " +
-                "Off: those lines show English until the pack is updated. Lines with changed placeholders always show English.");
+                Menu("Setelah game diperbarui, tetap tampilkan terjemahan yang teks Inggrisnya sudah berubah. " +
+                    "Mati: baris tersebut tampil dalam bahasa Inggris sampai paket diperbarui. " +
+                    "Baris yang placeholder-nya berubah selalu tampil dalam bahasa Inggris.",
+                    "Pakai terjemahan lama", "Umum"));
             DumpSource = Config.Bind(
                 "Debug", "DumpSource", false,
-                "Write the game's English text and a coverage report to BahasaIndonesia/work/ at startup. " +
-                "For translators only; the dump is game text and must not be redistributed.");
+                Menu("Tulis teks bahasa Inggris game dan laporan cakupan ke BahasaIndonesia/work/ saat game dimulai. " +
+                    "Khusus penerjemah; hasilnya adalah teks game dan tidak boleh disebarluaskan.",
+                    "Ekspor teks sumber", "Debug"));
 
             SimulateRegistrationFailure = Config.Bind(
                 "Debug", "SimulateRegistrationFailure", false,
-                "Testing only: fail the last registration step to check that the mod undoes itself and the game stays in English.");
+                Menu("Khusus pengujian: gagalkan langkah registrasi terakhir untuk memastikan mod membatalkan dirinya " +
+                    "dan game tetap berbahasa Inggris.",
+                    "Simulasikan registrasi gagal", "Debug"));
 
             _harmony = new Harmony(PluginGuid);
             KeepTranslationPatchesApplied =
@@ -69,6 +75,10 @@ namespace MoonlightPeaks.BahasaIndonesia
 
             Logger.LogInfo($"{PluginName} v{PluginVersion} loaded.");
         }
+
+        private static ConfigDescription Menu(string description, string label, string section,
+            AcceptableValueBase? values = null) =>
+            new ConfigDescription(description, values, "ModMenu.Label=" + label, "ModMenu.Section=" + section);
 
         internal static string ResolvePacksFolder()
         {
