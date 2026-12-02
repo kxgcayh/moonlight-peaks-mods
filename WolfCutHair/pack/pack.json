@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "4b2ed7e6-51da-4eb9-8c76-4fb7a155d67d",
+  "displayName": "Wolf Cut",
+  "colors": [
+    {
+      "id": "midnight",
+      "name": "Midnight Blue",
+      "color": "#0E285E"
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "color": "#3B1C51"
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "color": "#0D5247"
+    },
+    {
+      "name": "Black",
+      "color": "#1E1A1C"
+    },
+    {
+      "name": "Dark Brown",
+      "color": "#4A2F22"
+    },
+    {
+      "name": "Chestnut",
+      "color": "#7A4A2C"
+    },
+    {
+      "name": "Auburn",
+      "color": "#8C3A22"
+    },
+    {
+      "name": "Blonde",
+      "color": "#D2AE6E"
+    },
+    {
+      "name": "Silver",
+      "color": "#C4C4CC"
+    }
+  ]
+}
