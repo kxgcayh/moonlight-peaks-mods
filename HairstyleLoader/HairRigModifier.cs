@@ -8,6 +8,10 @@ namespace HairstyleLoader;
 internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
 {
     public string StyleName = "";
+    // Unity copies only simple fields when the game clones the prefab, so look settings up by style key.
+    internal static readonly Dictionary<string, RigSettings> SettingsByStyle = new();
+    public string StyleKey = "";
+    private RigSettings Settings = new();
     private CustomizationTarget? target;
     private bool bound;
 
@@ -17,6 +21,7 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
     {
         if (bound)
             return;
+        Settings = SettingsByStyle.TryGetValue(StyleKey, out var settings) ? settings : new RigSettings();
         if (target == null || target.Customizer == null)
         {
             ReportStatic("the customization target or customizer was unavailable");
@@ -51,8 +56,8 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
         chest = chest < 0 ? neck : chest;
 
         // The idle animations sway these rig chains; native long hair is skinned to them.
-        int[]? left = FindChain(bones, ".l");
-        int[]? right = FindChain(bones, ".r");
+        int[]? left = Settings.sway ? FindChain(bones, ".l") : null;
+        int[]? right = Settings.sway ? FindChain(bones, ".r") : null;
         int[]? chainsFound = left != null && right != null ? left.Concat(right).ToArray() : null;
 
         int count = 0;
@@ -72,8 +77,18 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
         bound = true;
         WardrobeRegistration.ReportRig(StyleName,
             $"bound {count} meshes (head={bones[head].name}, neck={bones[neck].name}, upper spine={bones[chest].name}, " +
-            (chainsFound != null ? "sway=hair_ponytail chains)." : "no hair_ponytail chains, so no sway)."),
+            (chainsFound != null ? "sway=hair_ponytail chains)" :
+                !Settings.sway ? "sway off in pack.json)" : "no hair_ponytail chains, so no sway)") +
+            $"; rest heights head={RestHeight(source, bindPoses, head):F3}, neck={RestHeight(source, bindPoses, neck):F3}, " +
+            $"upper spine={RestHeight(source, bindPoses, chest):F3}.",
             warning: false);
+    }
+
+    // A bone's rest height in this hairstyle's own space, where hair.mesh vertices live.
+    private float RestHeight(SkinnedMeshRenderer source, Matrix4x4[] bindPoses, int bone)
+    {
+        Vector3 body = bindPoses[bone].inverse.MultiplyPoint3x4(Vector3.zero);
+        return transform.InverseTransformPoint(source.transform.TransformPoint(body)).y;
     }
 
     private void ReportStatic(string reason) =>
@@ -129,6 +144,12 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
             }
         }
         mesh.bindposes = pose.ToArray();
+        // Where hair hands over from head to neck to upper back, measured from this skeleton's rest pose.
+        // The offsets reproduce the original fixed heights on the player (head 0.745, neck 0.693, spine 0.552).
+        float headY = RestHeight(source, poses, head), neckY = RestHeight(source, poses, neck);
+        float chestY = RestHeight(source, poses, chest);
+        float neckTop = headY + .295f, neckBottom = neckY - .023f;
+        float backTop = neckY + .177f, backBottom = chestY + .038f;
         float headX = poses[head].inverse.MultiplyPoint3x4(Vector3.zero).x;
         float headZ = poses[head].inverse.MultiplyPoint3x4(Vector3.zero).z;
 
@@ -138,8 +159,8 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
         for (int i = 0; i < vertices.Length; i++)
         {
             float height = transform.InverseTransformPoint(filter.transform.TransformPoint(vertices[i])).y;
-            float belowHead = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.04f, .67f, height));
-            float shoulder = .38f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.87f, .59f, height));
+            float belowHead = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(neckTop, neckBottom, height));
+            float shoulder = .38f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(backTop, backBottom, height));
 
             influence.Clear();
             float swing = 0f;
@@ -147,10 +168,11 @@ internal sealed class HairRigModifier : MonoBehaviour, ICustomizationModifier
             {
                 Vector3 p = hairToBody.MultiplyPoint3x4(vertices[i]);
                 // Locks start to follow the chain just above its upper joint; full below it.
-                float hang = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(chainY[0, 0] + .10f, chainY[0, 0] - .15f, p.y));
+                float start = chainY[0, 0] + Settings.swayStart;
+                float hang = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(start, start - .25f, p.y));
                 // Hair at the back follows fully; face-framing locks at the front follow less.
                 float back = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(headZ + .15f, chainZ, p.z));
-                swing = hang * Mathf.Lerp(.45f, 1f, back);
+                swing = hang * Mathf.Lerp(Settings.frontLocks, 1f, back) * Settings.swayAmount;
                 float toLeft = Mathf.Clamp01(.5f + (p.x - headX) / .16f * Mathf.Sign(chainX[0] - headX));
                 for (int side = 0; side < 2; side++)
                 {

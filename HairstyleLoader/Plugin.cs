@@ -63,9 +63,14 @@ public sealed class Plugin : BaseUnityPlugin
             throw new InvalidDataException("The pack has no hair.mesh.");
         var colors = HairColors.Parse(manifest.colors,
             message => Logger.LogWarning($"{manifest.displayName.Trim()}: {message}"));
+        var rig = (manifest.rig ?? new RigSettings()).Checked(
+            message => Logger.LogWarning($"{manifest.displayName.Trim()}: {message}"));
         styles.Add(id, new LoadedStyle(manifest.displayName.Trim(), MeshPack.Load(meshPath, manifest.displayName),
-            LoadIcon(directory), colors));
-        Logger.LogInfo($"Loaded mesh hairstyle '{manifest.displayName}' ({id}) with {colors.Count} hair colors.");
+            LoadIcon(directory), colors, rig));
+        Logger.LogInfo($"Loaded mesh hairstyle '{manifest.displayName}' ({id}) with {colors.Count} hair colors" +
+            (manifest.rig == null ? "." : rig.sway
+                ? $"; rig swayAmount={rig.swayAmount}, frontLocks={rig.frontLocks}, swayStart={rig.swayStart}."
+                : "; sway off."));
     }
 
     private Sprite? LoadIcon(string directory)
@@ -115,6 +120,7 @@ public sealed class Plugin : BaseUnityPlugin
         public string id = "";
         public string displayName = "";
         public ColorEntry[] colors = Array.Empty<ColorEntry>();
+        public RigSettings? rig = null;
     }
 
     [Serializable]
@@ -127,8 +133,10 @@ public sealed class Plugin : BaseUnityPlugin
 
     internal sealed class LoadedStyle
     {
-        public LoadedStyle(string displayName, GameObject prefab, Sprite? icon, IReadOnlyList<HairColor> colors)
+        public LoadedStyle(string displayName, GameObject prefab, Sprite? icon, IReadOnlyList<HairColor> colors,
+            RigSettings rig)
         {
+            Rig = rig;
             Colors = colors;
             DisplayName = displayName;
             Prefab = prefab;
@@ -139,5 +147,6 @@ public sealed class Plugin : BaseUnityPlugin
         public GameObject Prefab { get; }
         public Sprite? Icon { get; }
         public IReadOnlyList<HairColor> Colors { get; }
+        public RigSettings Rig { get; }
     }
 }

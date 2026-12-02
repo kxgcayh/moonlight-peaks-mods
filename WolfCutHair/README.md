@@ -1,6 +1,6 @@
 # Wolf Cut
 
-An original long wolf cut hairstyle for Moonlight Peaks: swept bangs, loose face-framing locks, side layers that fall over the ears, a tapered back, and a navy-to-teal gradient.
+A new hairstyle for Moonlight Peaks: a long wolf cut with swept bangs, loose face-framing locks, side layers that fall over the ears, a tapered back, and a navy-to-teal gradient.
 
 ## For players
 

@@ -155,7 +155,10 @@ internal sealed class WardrobeRegistration : IDisposable
         if (!prefab.TryGetComponent<CustomizationView>(out _))
             prefab.AddComponent<CustomizationView>();
 
-        prefab.AddComponent<HairRigModifier>().StyleName = entry.Value.DisplayName;
+        var rig = prefab.AddComponent<HairRigModifier>();
+        rig.StyleName = entry.Value.DisplayName;
+        rig.StyleKey = key;
+        HairRigModifier.SettingsByStyle[key] = entry.Value.Rig;
         prefab.AddComponent<HairColorSurface>().StyleKey = key;
         ItemAsset item = RegisterOption(registry, template, prefab, guid, key, entry.Value.DisplayName, null, null);
         if (entry.Value.Icon is { } icon)

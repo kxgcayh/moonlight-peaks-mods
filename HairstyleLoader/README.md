@@ -84,7 +84,8 @@ The easiest way to make a pack is the **MoonlightPeaks Hairstyle Pack** add-on f
 4. Optional, under **Fit**: **Cover Ears** pushes hair out from under the ears, and **Add Nape Shell** adds a smooth layer at the back so no scalp shows between locks. Use each once; **Ctrl+Z** undoes them.
 5. Under **Pack**, enter the **Name** players see. An **ID** is created on the first export. Keep it: the game uses it to remember the hairstyle in saves.
 6. Optional: add **Hair Colors** with **+**. Each has a name and a color. Leave the list empty to give players the default colors.
-7. Click **Export Pack**. It writes a folder named after the hairstyle into the Packs folder, with the icon. Restart the game and [test it](#testing-your-pack).
+7. Optional, under **Movement**: turn **Sway** off for short hair or buns, or tune how much the hair moves (see [How hair movement works](#how-hair-movement-works)).
+8. Click **Export Pack**. It writes a folder named after the hairstyle into the Packs folder, with the icon. Restart the game and [test it](#testing-your-pack).
 
 The settings are saved in your `.blend` file, so later exports update the same pack. Export refuses if another pack in the Packs folder already has the same ID, for example after copying a `.blend`. Click the refresh button next to **ID** to give a new hairstyle its own ID.
 
@@ -94,7 +95,7 @@ The settings are saved in your `.blend` file, so later exports update the same p
 - **Pieces:** use as many meshes as you like (up to 256, each up to 100,000 vertices). Every mesh in the Hair collection is exported, hidden ones too, with modifiers applied. Keep helpers in other collections.
 - **Colors:** every mesh needs a color attribute, painted the way the hair should look with **Original** (strand gradients, darker roots, highlights). The active attribute is exported. Players' Hair Color choices recolor it but keep that shading.
 - **Fit:** check the hairline, temples, and back of the neck from several angles, and leave room around the collar and shoulders for long hair. Compare with a game hairstyle in game.
-- **Movement:** long hair sways with the idle animation by itself. See [How hair movement works](#how-hair-movement-works).
+- **Movement:** long hair sways with the idle animation by itself, and the add-on's **Movement** settings tune it. See [How hair movement works](#how-hair-movement-works).
 
 [Wolf Cut](../WolfCutHair/README.md#for-creators-change-the-hairstyle) is a finished example. Its `.blend` already has its pack settings, so **Export Pack** rebuilds it.
 
@@ -146,6 +147,7 @@ You don't need this section if you use the add-on.
 | `id` | A new random UUID for your hairstyle. Generate one with `uuidgen` in a terminal or any online UUID generator. **Never change it after release**: the game uses it to keep track of the hairstyle. |
 | `displayName` | The name players see |
 | `colors` | Optional. The **Hair Color** choices for this style, up to 15, listed after **Original**. Without it, players get Black, Dark Brown, Chestnut, Auburn, Blonde and Silver. |
+| `rig` | Optional. How the hair moves; see [Movement settings](#movement-settings). Without it, long hair sways the way Wolf Cut does. |
 
 Each color has:
 
@@ -202,10 +204,26 @@ What Hairstyle Loader does with this:
 
 - **The crown follows the head.** Below the back of the crown, each vertex follows the ponytail chain on its own side, blended between bones 3, 4 and 5 by height.
 - **The amount depends on position.** Locks at the back follow the chain fully. Face-framing locks at the front follow about half as much, so they don't swing across the face. Locks on the center line are shared between both chains.
+- **Head, neck and upper back are measured.** Hair above the neck follows the head, then blends to the neck and upper back. Where those hand-overs happen is taken from the character's skeleton, so the hair stays matched to the body.
 - **The binding happens in game.** You don't add bones or weights in Blender, so `hair.mesh` stays a plain mesh.
-- **There's a fallback.** If a character's skeleton lacks the chains, the hair falls back to a rigid head, neck and upper-back binding, and the log says `no hair_ponytail chains, so no sway`.
+- **There's a fallback.** If a character's skeleton lacks the chains, the hair falls back to a rigid head, neck and upper-back binding, and the log says `no hair_ponytail chains, so no sway` (or `sway off in pack.json`).
 
-Styles shaped very differently from Wolf Cut, for example side ponytails or buns, may need different weights. The logic is in [`HairRigModifier.cs`](HairRigModifier.cs).
+#### Movement settings
+
+Set these in the add-on's **Movement** panel, or as a `rig` block in `pack.json`. Every value is optional; out-of-range values are clamped and logged.
+
+```json
+"rig": { "sway": true, "swayAmount": 1, "frontLocks": 0.45, "swayStart": 0.10 }
+```
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `sway` | `true` | `false` keeps the whole style rigid on the head and neck. Use it for short hair, buns and updos. |
+| `swayAmount` | `1` | How strongly hanging hair follows the sway, from `0` to `1`. |
+| `frontLocks` | `0.45` | How much face-framing locks at the front follow, compared with hair at the back, from `0` to `1`. |
+| `swayStart` | `0.10` | Where sway begins, in game units above the back of the crown (from `-0.5` to `0.5`). Lower values keep more of the upper hair still. The hair sways fully 0.25 below this point. |
+
+Styles shaped very differently from Wolf Cut, such as side ponytails, may still need their own weights. The logic is in [`HairRigModifier.cs`](HairRigModifier.cs).
 
 ## For developers
 

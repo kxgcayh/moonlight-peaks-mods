@@ -44,6 +44,15 @@ class HAIRPACK_Settings(bpy.types.PropertyGroup):
     folder: StringProperty(name="Packs folder", subtype="DIR_PATH",
                            description="Where packs are written. Leave empty to use the folder from "
                            "the add-on preferences. Point it at the game's HairstyleLoader/Packs to install directly")
+    sway: BoolProperty(name="Sway", default=True,
+                       description="Long hair sways with the idle animation. Turn off for short hair or buns")
+    sway_amount: FloatProperty(name="Amount", default=1.0, min=0.0, max=1.0, subtype="FACTOR",
+                               description="How strongly hanging hair follows the sway")
+    front_locks: FloatProperty(name="Front locks", default=0.45, min=0.0, max=1.0, subtype="FACTOR",
+                               description="How much face-framing locks follow, compared with hair at the back")
+    sway_start: FloatProperty(name="Starts at", default=0.10, min=-0.5, max=0.5, step=1, precision=2,
+                              description="Where sway begins, in game units above the back of the crown. "
+                              "Lower keeps more of the upper hair still")
     make_icon: BoolProperty(name="Make icon", default=True,
                             description="Render icon.png in the game's hairstyle icon style")
     icon_yaw: FloatProperty(name="Angle", default=-60.0, min=-180.0, max=180.0,
@@ -316,6 +325,16 @@ class HAIRPACK_OT_export(bpy.types.Operator):
                 colors.append(entry)
         if colors:
             manifest["colors"] = colors
+        rig = {}
+        if not s.sway:
+            rig["sway"] = False
+        else:
+            for key, value, default in (("swayAmount", s.sway_amount, 1.0), ("frontLocks", s.front_locks, 0.45),
+                                        ("swayStart", s.sway_start, 0.10)):
+                if abs(value - default) > 1e-4:
+                    rig[key] = round(value, 3)
+        if rig:
+            manifest["rig"] = rig
         with open(manifest_path, "w", encoding="utf-8") as f:
             json.dump(manifest, f, indent=2)
             f.write("\n")
@@ -402,6 +421,22 @@ class HAIRPACK_PT_pack(_Panel, bpy.types.Panel):
             layout.label(text="Using: " + prefs.packs_dir)
 
 
+class HAIRPACK_PT_movement(_Panel, bpy.types.Panel):
+    bl_label = "Movement"
+    bl_parent_id = "HAIRPACK_PT_main"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        s = settings(context)
+        layout = self.layout
+        layout.prop(s, "sway")
+        col = layout.column()
+        col.enabled = s.sway
+        col.prop(s, "sway_amount")
+        col.prop(s, "front_locks")
+        col.prop(s, "sway_start")
+
+
 class HAIRPACK_PT_export(_Panel, bpy.types.Panel):
     bl_label = "Export"
     bl_parent_id = "HAIRPACK_PT_main"
@@ -421,7 +456,7 @@ classes = (
     HAIRPACK_Color, HAIRPACK_Settings, HAIRPACK_Preferences,
     HAIRPACK_OT_add_template, HAIRPACK_OT_new_id, HAIRPACK_OT_color_add, HAIRPACK_OT_color_remove,
     HAIRPACK_OT_cover_ears, HAIRPACK_OT_nape_shell, HAIRPACK_OT_export,
-    HAIRPACK_UL_colors, HAIRPACK_PT_main, HAIRPACK_PT_fit, HAIRPACK_PT_pack, HAIRPACK_PT_export,
+    HAIRPACK_UL_colors, HAIRPACK_PT_main, HAIRPACK_PT_fit, HAIRPACK_PT_pack, HAIRPACK_PT_movement, HAIRPACK_PT_export,
 )
 
 
