@@ -80,47 +80,17 @@ namespace OptInGenderCreation.Patches
             }
         }
 
-        // Method signature: SetupCategoryListWidget(Tab tab, CustomizationCategoryListWidget listWidget, CustomizationCharacterPreview preview, List<ItemAsset> customizations)
+        // SetupCategoryListWidget(Tab, CustomizationCategoryListWidget, CustomizationCharacterPreview, List<ItemAsset>).
+        // The category widget later sorts only by IsNoneOption and fallback membership (stable), so this order holds.
         [HarmonyPatch(typeof(MenuCharacterCustomizationScreen), "SetupCategoryListWidget")]
         [HarmonyPrefix]
-        public static void SetupCategoryListWidget_Prefix(
-            CustomizationUIConfigAsset.Tab tab,
-            CustomizationCategoryListWidget listWidget,
-            CustomizationCharacterPreview preview,
-            ref List<ItemAsset> customizations)
+        public static void SetupCategoryListWidget_Prefix(ref List<ItemAsset> customizations)
         {
             try
             {
-                GenderMode currentMode = GenderSelectorWidget.Instance?.CurrentMode ?? Plugin.DefaultGenderMode.Value;
-                if (currentMode == GenderMode.Default || customizations == null)
-                {
-                    return; // 100% vanilla
-                }
-
-                bool includeUnisex = Plugin.IncludeUnisex.Value;
-                var filtered = new List<ItemAsset>(customizations.Count);
-
-                foreach (var item in customizations)
-                {
-                    if (item == null) continue;
-
-                    string catName = string.Empty;
-                    try
-                    {
-                        if (item.CustomizationAddon?.CategoryAsset != null)
-                        {
-                            catName = item.CustomizationAddon.CategoryAsset.name;
-                        }
-                    }
-                    catch { }
-
-                    if (GenderCategorizer.IsItemAllowed(item.name, catName, currentMode, includeUnisex))
-                    {
-                        filtered.Add(item);
-                    }
-                }
-
-                customizations = filtered;
+                if (customizations == null) return;
+                StyleFilter.WriteCatalog(customizations);
+                customizations = StyleFilter.Arrange(customizations, StyleFilter.CurrentMode, forRandomizer: false);
             }
             catch (Exception ex)
             {
@@ -128,53 +98,52 @@ namespace OptInGenderCreation.Patches
             }
         }
 
-        // Method signature: GetRandomCharacterCustomizationAssets(List<ItemAsset> availableCustomizations, CustomizationUIConfigAsset configAsset)
+        // GetRandomCharacterCustomizationAssets(List<ItemAsset> availableCustomizations, CustomizationUIConfigAsset configAsset)
         [HarmonyPatch(typeof(CustomizationLibrary), "GetRandomCharacterCustomizationAssets")]
         [HarmonyPrefix]
-        public static void GetRandomCharacterCustomizationAssets_Prefix(
-            ref List<ItemAsset> availableCustomizations,
-            CustomizationUIConfigAsset configAsset)
+        public static void GetRandomCharacterCustomizationAssets_Prefix(ref List<ItemAsset> availableCustomizations)
         {
             try
             {
-                GenderMode currentMode = GenderSelectorWidget.Instance?.CurrentMode ?? Plugin.DefaultGenderMode.Value;
-                if (currentMode == GenderMode.Default || availableCustomizations == null)
-                {
-                    return;
-                }
-
-                bool includeUnisex = Plugin.IncludeUnisex.Value;
-                var filtered = new List<ItemAsset>(availableCustomizations.Count);
-
-                foreach (var item in availableCustomizations)
-                {
-                    if (item == null) continue;
-
-                    string catName = string.Empty;
-                    try
-                    {
-                        if (item.CustomizationAddon?.CategoryAsset != null)
-                        {
-                            catName = item.CustomizationAddon.CategoryAsset.name;
-                        }
-                    }
-                    catch { }
-
-                    if (GenderCategorizer.IsItemAllowed(item.name, catName, currentMode, includeUnisex))
-                    {
-                        filtered.Add(item);
-                    }
-                }
-
-                if (filtered.Count > 0)
-                {
-                    availableCustomizations = filtered;
-                }
+                if (availableCustomizations == null) return;
+                availableCustomizations = StyleFilter.Arrange(availableCustomizations, StyleFilter.CurrentMode, forRandomizer: true);
             }
             catch (Exception ex)
             {
                 Plugin.Log?.LogError($"Error in GetRandomCharacterCustomizationAssets_Prefix: {ex}");
             }
         }
+
+        // Fades opposite-style options when OppositeStyles = ShowDimmed. Only the item icon is faded, so the
+        // widget's own selection/animation visuals are untouched. Pooled widgets are reset to full opacity.
+        [HarmonyPatch(typeof(CustomizationOptionListWidget), "OnSetup")]
+        [HarmonyPostfix]
+        public static void OptionWidget_OnSetup_Postfix(CustomizationOptionListWidget __instance)
+        {
+            try
+            {
+                var trav = Traverse.Create(__instance);
+                var data = trav.Property("Data").GetValue<CustomizationOptionListWidget.ItemData>();
+                if (data == null) return;
+
+                var info = trav.Field("itemInfoWidget").GetValue<ItemInfoWidget>();
+                GameObject target = info != null ? info.gameObject : __instance.gameObject;
+
+                bool dim = StyleFilter.IsDimmed(data.ItemAsset);
+                var group = target.GetComponent<CanvasGroup>();
+                if (group == null)
+                {
+                    if (!dim) return;
+                    group = target.AddComponent<CanvasGroup>();
+                }
+                group.alpha = dim ? DimmedAlpha : 1f;
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log?.LogError($"Error in OptionWidget_OnSetup_Postfix: {ex}");
+            }
+        }
+
+        private const float DimmedAlpha = 0.35f;
     }
 }

@@ -64,4 +64,11 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="styles.tsv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CopyToPlugins" AfterTargets="Build">
+    <MakeDir Directories="$(GameDir)/BepInEx/plugins/OptInGenderCreation" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/styles.tsv" DestinationFolder="$(GameDir)/BepInEx/plugins/OptInGenderCreation" />
+  </Target>
 </Project>
