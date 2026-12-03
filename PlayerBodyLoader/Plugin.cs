@@ -85,15 +85,16 @@ public sealed class Plugin : BaseUnityPlugin
         }
 
         harmony = new Harmony(PluginId);
-        try
+        foreach (Type patch in new[] { typeof(PreviewPatch), typeof(OutfitPatch) })
         {
-            harmony.PatchAll(typeof(PreviewPatch));
-            harmony.PatchAll(typeof(OutfitPatch));
-        }
-        catch (Exception error)
-        {
-            harmony.UnpatchSelf();
-            Logger.LogWarning($"Customization hooks unavailable. {error.Message}");
+            try
+            {
+                harmony.CreateClassProcessor(patch).Patch();
+            }
+            catch (Exception error)
+            {
+                Logger.LogWarning($"Customization hook {patch.Name} unavailable. {error.Message}");
+            }
         }
         active = this;
         Logger.LogInfo($"Loaded '{pack}' with {replacements.Count} body meshes and {outfits.Count} outfit refits.");
