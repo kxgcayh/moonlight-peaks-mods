@@ -68,8 +68,8 @@ The build reads the body and clothing meshes from your installed game, reshapes 
 
 ### What you need
 
-- macOS. The scripts read the macOS version of the game and build a macOS bundle.
-- [Unity](https://unity.com/releases/editor/archive) 6000.3.24f1, the game's version
+- A Mac with the game installed. The scripts read the meshes from the macOS version of the game.
+- [Unity](https://unity.com/releases/editor/archive) 6000.3.24f1, the game's version. For Windows bundles, also add **Windows Build Support (Mono)** to it in Unity Hub (**Installs** → 6000.3.24f1 → **Add modules**).
 - Python 3.10 or newer
 
 Set up Python once, from this repository's `mods` folder:
@@ -91,11 +91,13 @@ LeanBody/.venv/bin/python -B LeanBody/tools/build.py --batch \
 
 `--game` is the game folder, the one with `Moonlight Peaks.app` in it. You can set `MP_GAME_DIR` instead.
 
+The bundle is for macOS unless you add `--target windows`. A bundle only loads on the platform it was built for, so Windows players need one built with `--target windows`. The body is the same on both, so you can build both from the Mac version of the game. If Windows Build Support isn't installed, the build stops and says so instead of making a macOS bundle.
+
 The first run scans all the game's bundles, which takes several minutes. Later runs reuse the scan from `build/cache/`. After a game update, delete `build/cache/` so it scans again.
 
 When it's done it prints:
 
-- `Validated 75 LeanBody meshes: ...`: Unity reopened the finished bundle and checked every mesh against the game's original (vertex count, triangles, material slots and all 203 bind poses).
+- `Validated 75 LeanBody meshes for StandaloneOSX: ...` (or `StandaloneWindows64`): Unity reopened the finished bundle and checked every mesh against the game's original (vertex count, triangles, material slots and all 203 bind poses).
 - `Bundle:` the path of `lean-body.bundle`. Rename it to `body.bundle` and [install it](#install).
 - `Coverage:` a `coverage.json` listing every clothing item, which meshes were refitted, and which were skipped and why.
 
@@ -115,4 +117,4 @@ Without `--batch`, the build includes only the body and three test garments: `Ge
 ## Status
 
 - Tested on macOS: six body meshes and 69 clothing refits load and apply.
-- Not yet tested: Windows. Windows needs a bundle built for Windows.
+- Not yet tested: Windows. The build can make a Windows bundle (`--target windows`), but it hasn't been tried in the Windows game.

@@ -37,6 +37,16 @@ public static partial class BuildLeanBody
                 !name.StartsWith("Outfit__", StringComparison.Ordinal) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
             throw new InvalidDataException("Expected the six body parts and uniquely named outfit meshes.");
 
+        // build.py passes -buildTarget and LEANBODY_TARGET. Unity falls back to macOS when the
+        // requested platform's build support isn't installed, so check it got the one asked for.
+        var target = EditorUserBuildSettings.activeBuildTarget;
+        if (target != BuildTarget.StandaloneOSX && target != BuildTarget.StandaloneWindows64)
+            throw new InvalidOperationException($"Unsupported build target {target}.");
+        var requested = Environment.GetEnvironmentVariable("LEANBODY_TARGET");
+        if (!string.IsNullOrEmpty(requested) && requested != target.ToString())
+            throw new InvalidOperationException(
+                $"Asked for {requested} but Unity is on {target}. Install that platform's build support in Unity Hub.");
+
         const string folder = "Assets/LeanBody";
         const string bundleName = "lean-body.bundle";
         if (!AssetDatabase.IsValidFolder(folder))
@@ -73,7 +83,7 @@ public static partial class BuildLeanBody
         Directory.CreateDirectory(output);
         var build = new AssetBundleBuild { assetBundleName = bundleName, assetNames = assets };
         var manifest = BuildPipeline.BuildAssetBundles(output, new[] { build },
-            BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneOSX);
+            BuildAssetBundleOptions.ChunkBasedCompression, target);
         if (manifest == null)
             throw new InvalidOperationException("The asset bundle build failed.");
 
@@ -85,7 +95,7 @@ public static partial class BuildLeanBody
             !mesh.isReadable || mesh.bindposes.Length != 203 ||
             !MatchesSource(mesh, input.parts.Single(part => part.name == mesh.name))))
             throw new InvalidDataException("The packed meshes failed validation.");
-        Debug.Log($"Validated {meshes.Length} LeanBody meshes: {string.Join(", ", meshes.Select(mesh => mesh.name))}");
+        Debug.Log($"Validated {meshes.Length} LeanBody meshes for {target}: {string.Join(", ", meshes.Select(mesh => mesh.name))}");
         bundle.Unload(true);
     }
 

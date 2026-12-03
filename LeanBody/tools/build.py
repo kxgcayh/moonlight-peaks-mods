@@ -10,6 +10,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 UNITY_VERSION = "6000.3.24f1"
+# --target value: (Unity -buildTarget name, BuildTarget enum name)
+TARGETS = {"macos": ("OSXUniversal", "StandaloneOSX"), "windows": ("Win64", "StandaloneWindows64")}
 OUTFITS = ("GenericCropTop01", "GenericPants11", "VampireCloakTop01")
 
 
@@ -20,6 +22,8 @@ def main():
                         help="Moonlight Peaks game folder (default: MP_GAME_DIR)")
     parser.add_argument("--work", type=Path, default=HERE.parent / "build",
                         help="Folder for builds and the bundle scan (default: LeanBody/build)")
+    parser.add_argument("--target", choices=tuple(TARGETS), default="macos",
+                        help="Platform the bundle is for (default: macos)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--outfit", choices=OUTFITS, help="Include only this garment in a test build")
     mode.add_argument("--batch", action="store_true", help="Refit the wardrobe's tops, bottoms, and full outfits")
@@ -31,7 +35,8 @@ def main():
 
     work_root = args.work.expanduser().resolve()
     work_root.mkdir(parents=True, exist_ok=True)
-    label = "batch" if args.batch else args.outfit or "full"
+    label = f"{'batch' if args.batch else args.outfit or 'full'}-{args.target}"
+    unity_target, build_target = TARGETS[args.target]
     work = Path(tempfile.mkdtemp(prefix=f"{label}-", dir=work_root))
     project = work / "UnityProject"
     editor = project / "Assets/Editor"
@@ -58,21 +63,35 @@ def main():
     log = work / "unity-build.log"
     completed = subprocess.run([
         str(unity), "-batchmode", "-nographics", "-quit", "-projectPath", str(project),
-        "-executeMethod", "BuildLeanBody.Build", "-logFile", str(log),
-    ], cwd=project)
+        "-buildTarget", unity_target, "-executeMethod", "BuildLeanBody.Build", "-logFile", str(log),
+    ], cwd=project, env={**os.environ, "LEANBODY_TARGET": build_target})
     bundle = work / "Packs/lean-body.bundle"
     mesh_count = len(json.loads((project / "body.json").read_text(encoding="utf-8"))["parts"])
-    validation = f"Validated {mesh_count} LeanBody meshes:"
+    validation = f"Validated {mesh_count} LeanBody meshes for {build_target}:"
     log_lines = log.read_text(encoding="utf-8", errors="replace").splitlines() if log.is_file() else []
     result = next((line.strip() for line in log_lines if line.startswith(validation)), None)
     if completed.returncode or result is None or not bundle.is_file() or bundle.stat().st_size == 0:
-        raise SystemExit(f"Unity did not produce a validated bundle. See {log}")
+        error = next((line.strip() for line in log_lines if "Exception: " in line), None)
+        raise SystemExit(f"Unity did not produce a validated bundle.{f' {error}' if error else ''} See {log}")
+    platform = bundle_platform(bundle)
+    if platform != build_target:
+        raise SystemExit(f"The bundle is for {platform}, not {build_target}. See {log}")
 
     print(result)
     print(f"Bundle: {bundle}")
     if args.batch:
         print(f"Coverage: {work / 'coverage.json'}")
     print(f"Unity log: {log}")
+
+
+def bundle_platform(bundle):
+    """Read the platform a bundle was built for, independently of Unity's log."""
+    import UnityPy
+    env = UnityPy.load(str(bundle))
+    platforms = {serialized.target_platform.name for bundle_file in env.files.values()
+                 for serialized in getattr(bundle_file, "files", {}).values()
+                 if hasattr(serialized, "target_platform")}
+    return platforms.pop() if len(platforms) == 1 else ", ".join(sorted(platforms)) or "unknown"
 
 
 if __name__ == "__main__":
