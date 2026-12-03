@@ -26,19 +26,7 @@ namespace MoonlightPeaks.GraphicsTweaks
 
         private static readonly List<(float[] pre, float[] post)> Samples = new();
         private static readonly HashSet<string> OtherCameras = new();
-        private static Camera? _rendering;
-
-        // URP evaluates volumes per camera right after beginCameraRendering. Several cameras can share the
-        // default stack (one with no volumes in its mask sees defaults), so only the main camera is sampled.
-        private static void OnBeginCamera(ScriptableRenderContext _, Camera camera) => _rendering = camera;
-
-        internal static bool IsSampledCamera()
-        {
-            var main = Camera.main;
-            if (main == null || _rendering == null || _rendering == main) return true;
-            OtherCameras.Add(_rendering.name);
-            return false;
-        }
+        internal static void RecordOtherCamera(Camera camera) => OtherCameras.Add(camera.name);
 
         internal static float[] Read(VolumeStack stack)
         {
@@ -102,7 +90,6 @@ namespace MoonlightPeaks.GraphicsTweaks
 
             log.LogInfo($"SELFTEST {label} START ({cases.Count} cases, main camera '{(Camera.main != null ? Camera.main.name : "none")}')");
             OtherCameras.Clear();
-            RenderPipelineManager.beginCameraRendering += OnBeginCamera;
             try
             {
                 foreach (var (name, set) in cases)
@@ -121,12 +108,11 @@ namespace MoonlightPeaks.GraphicsTweaks
             }
             finally
             {
-                RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
                 Restore(saved);
                 Running = false;
             }
             if (OtherCameras.Count > 0)
-                log.LogInfo($"SELFTEST {label} other cameras evaluating the default stack (not sampled): {string.Join(", ", OtherCameras)}");
+                log.LogInfo($"SELFTEST {label} other cameras evaluating volumes (not sampled): {string.Join(", ", OtherCameras)}");
 
             LastPassed = passed == total;
             log.LogInfo($"SELFTEST {label} RESULT {(LastPassed ? "PASS" : "FAIL")} {passed}/{total}");

@@ -66,7 +66,7 @@ namespace MoonlightPeaks.GraphicsTweaks
     }
 
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-    [BepInDependency(ModMenuGuid, BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency(ModMenuGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class GraphicsTweaksPlugin : BaseUnityPlugin
     {
         public const string PluginGuid = "com.moonlightpeaks.graphicstweaks";
@@ -122,26 +122,28 @@ namespace MoonlightPeaks.GraphicsTweaks
                 "Game keeps the game's tonemapping. None, Neutral or ACES replaces it.");
 
             LogValues = Config.Bind("Debug", "LogValues", false,
-                "When on, write the active volumes and final values to the BepInEx log after each settings change.");
+                "Log the main camera's evaluated post-processing at startup and after settings changes.");
 
             // A named preset in the file defines the sliders; Custom keeps them and shows a preset they happen to match.
             if (ActivePreset.Value == Preset.Custom) SyncPresetFromSliders();
             else ApplyPresetToSliders();
 
-            Config.SettingChanged += (_, e) =>
-            {
-                if (!_syncing)
-                {
-                    if (e.ChangedSetting == ActivePreset) ApplyPresetToSliders();
-                    else if (IsLookSetting(e.ChangedSetting)) SyncPresetFromSliders();
-                }
-                StackTweaks.RequestReset();
-                if (LogValues.Value) StackTweaks.DumpNextFrame();
-            };
-
             _harmony = new Harmony(PluginGuid);
             _harmony.PatchAll(typeof(GraphicsTweaksPlugin).Assembly);
+            RenderPipelineManager.beginCameraRendering += StackTweaks.BeginCameraRendering;
+            RenderPipelineManager.endCameraRendering += StackTweaks.EndCameraRendering;
+            Config.SettingChanged += OnSettingChanged;
+            StackTweaks.SetDumpPending(LogValues.Value);
             Logger.LogInfo($"{PluginName} {PluginVersion} loaded (preset {ActivePreset.Value}, tweaks {(Enabled.Value ? "on" : "off")}).");
+        }
+
+        private void OnSettingChanged(object sender, SettingChangedEventArgs e)
+        {
+            if (_syncing) return;
+            if (e.ChangedSetting == ActivePreset) ApplyPresetToSliders();
+            else if (IsLookSetting(e.ChangedSetting)) SyncPresetFromSliders();
+            StackTweaks.RequestReset();
+            StackTweaks.SetDumpPending(LogValues.Value);
         }
 
         private static bool IsLookSetting(ConfigEntryBase entry) =>
@@ -176,9 +178,15 @@ namespace MoonlightPeaks.GraphicsTweaks
             finally { _syncing = false; }
         }
 
-        private void LateUpdate() => StackTweaks.DumpIfPending();
-
-        private void OnDestroy() => _harmony?.UnpatchSelf();
+        private void OnDestroy()
+        {
+            Config.SettingChanged -= OnSettingChanged;
+            RenderPipelineManager.beginCameraRendering -= StackTweaks.BeginCameraRendering;
+            RenderPipelineManager.endCameraRendering -= StackTweaks.EndCameraRendering;
+            StackTweaks.SetDumpPending(false);
+            StackTweaks.RequestReset();
+            _harmony?.UnpatchSelf();
+        }
 
         private static ConfigDescription Range(float min, float max, string text) =>
             new ConfigDescription(text, new AcceptableValueRange<float>(min, max));
@@ -196,6 +204,17 @@ namespace MoonlightPeaks.GraphicsTweaks
         private static readonly List<WeakReference<VolumeStack>> Seen = new();
         private static readonly FieldInfo? RequiresReset = AccessTools.Field(typeof(VolumeStack), "requiresReset");
         private static readonly FieldInfo? RequiresResetAll = AccessTools.Field(typeof(VolumeStack), "requiresResetForAllProperties");
+        private static Camera? _renderingCamera;
+        private static bool _dumpPending;
+
+        internal static void BeginCameraRendering(ScriptableRenderContext _, Camera camera) => _renderingCamera = camera;
+
+        internal static void EndCameraRendering(ScriptableRenderContext _, Camera camera)
+        {
+            if (_renderingCamera == camera) _renderingCamera = null;
+        }
+
+        internal static void SetDumpPending(bool pending) => _dumpPending = pending;
 
         internal static void MarkFresh(VolumeStack stack) => _freshStack = stack;
 
@@ -204,7 +223,10 @@ namespace MoonlightPeaks.GraphicsTweaks
             if (!ReferenceEquals(_freshStack, stack)) return;
             _freshStack = null;
             Track(stack);
-            bool sample = SelfTest.Running && ReferenceEquals(stack, VolumeManager.instance.stack) && SelfTest.IsSampledCamera();
+            Camera? camera = _renderingCamera;
+            bool isMainCamera = (SelfTest.Running || _dumpPending) && camera != null && camera == Camera.main;
+            if (SelfTest.Running && camera != null && !isMainCamera) SelfTest.RecordOtherCamera(camera);
+            bool sample = SelfTest.Running && isMainCamera;
             float[]? pre = sample ? SelfTest.Read(stack) : null;
 
             if (GraphicsTweaksPlugin.Enabled.Value)
@@ -214,6 +236,11 @@ namespace MoonlightPeaks.GraphicsTweaks
             }
 
             if (pre != null) SelfTest.Record(pre, SelfTest.Read(stack));
+            if (_dumpPending && isMainCamera && camera != null)
+            {
+                _dumpPending = false;
+                Dump(camera, stack);
+            }
         }
 
         /// <summary>Forces the next Update to rebuild each stack, so changed settings show even without volumes.</summary>
@@ -296,25 +323,12 @@ namespace MoonlightPeaks.GraphicsTweaks
             p.value = value;
         }
 
-        // Volumes are evaluated during rendering, after LateUpdate, so wait two frames to log the new result.
-        private static int _dumpFrame = -1;
-
-        internal static void DumpNextFrame() => _dumpFrame = Time.frameCount + 2;
-
-        internal static void DumpIfPending()
-        {
-            if (_dumpFrame < 0 || Time.frameCount < _dumpFrame) return;
-            _dumpFrame = -1;
-            Dump();
-        }
-
-        internal static void Dump()
+        private static void Dump(Camera camera, VolumeStack stack)
         {
             var sb = new StringBuilder($"Graphics tweaks dump (preset {GraphicsTweaksPlugin.ActivePreset.Value}, tweaks {(GraphicsTweaksPlugin.Enabled.Value ? "on" : "off")})\n");
-            var cam = Camera.main;
-            if (cam != null && cam.TryGetComponent<UniversalAdditionalCameraData>(out var data))
+            if (camera.TryGetComponent<UniversalAdditionalCameraData>(out var data))
             {
-                sb.AppendLine($"Camera '{cam.name}': postProcessing={data.renderPostProcessing}, hdr={cam.allowHDR}, volumeMask={data.volumeLayerMask.value}");
+                sb.AppendLine($"Camera '{camera.name}': postProcessing={data.renderPostProcessing}, hdr={camera.allowHDR}, volumeMask={data.volumeLayerMask.value}");
             }
 
             foreach (var volume in UnityEngine.Object.FindObjectsByType<Volume>(FindObjectsSortMode.None))
@@ -331,23 +345,19 @@ namespace MoonlightPeaks.GraphicsTweaks
                 sb.AppendLine();
             }
 
-            var stack = VolumeManager.instance.stack;
-            if (stack != null)
-            {
-                var ca = stack.GetComponent<ColorAdjustments>();
-                var wb = stack.GetComponent<WhiteBalance>();
-                var mk = stack.GetComponent<MKGlow>();
-                var bl = stack.GetComponent<Bloom>();
-                var vg = stack.GetComponent<UnityEngine.Rendering.Universal.Vignette>();
-                var tm = stack.GetComponent<Tonemapping>();
-                sb.AppendLine("Final default stack (tweaks included):");
-                if (ca != null) sb.AppendLine($"  ColorAdjustments exposure={ca.postExposure.value:0.##} contrast={ca.contrast.value:0.#} saturation={ca.saturation.value:0.#} filter={ca.colorFilter.value}");
-                if (wb != null) sb.AppendLine($"  WhiteBalance temperature={wb.temperature.value:0.#} tint={wb.tint.value:0.#}");
-                if (mk != null) sb.AppendLine($"  MKGlow intensity={mk.bloomIntensity.value:0.###}");
-                if (bl != null) sb.AppendLine($"  Bloom intensity={bl.intensity.value:0.###} threshold={bl.threshold.value:0.##}");
-                if (vg != null) sb.AppendLine($"  Vignette intensity={vg.intensity.value:0.##}");
-                if (tm != null) sb.AppendLine($"  Tonemapping mode={tm.mode.value}");
-            }
+            var ca = stack.GetComponent<ColorAdjustments>();
+            var wb = stack.GetComponent<WhiteBalance>();
+            var mk = stack.GetComponent<MKGlow>();
+            var bl = stack.GetComponent<Bloom>();
+            var vg = stack.GetComponent<UnityEngine.Rendering.Universal.Vignette>();
+            var tm = stack.GetComponent<Tonemapping>();
+            sb.AppendLine($"Final stack for '{camera.name}':");
+            if (ca != null) sb.AppendLine($"  ColorAdjustments exposure={ca.postExposure.value:0.##} contrast={ca.contrast.value:0.#} saturation={ca.saturation.value:0.#} filter={ca.colorFilter.value}");
+            if (wb != null) sb.AppendLine($"  WhiteBalance temperature={wb.temperature.value:0.#} tint={wb.tint.value:0.#}");
+            if (mk != null) sb.AppendLine($"  MKGlow intensity={mk.bloomIntensity.value:0.###}");
+            if (bl != null) sb.AppendLine($"  Bloom intensity={bl.intensity.value:0.###} threshold={bl.threshold.value:0.##}");
+            if (vg != null) sb.AppendLine($"  Vignette intensity={vg.intensity.value:0.##}");
+            if (tm != null) sb.AppendLine($"  Tonemapping mode={tm.mode.value}");
 
             GraphicsTweaksPlugin.Logger.LogInfo(sb.ToString());
         }

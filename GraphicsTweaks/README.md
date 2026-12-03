@@ -2,16 +2,18 @@
 
 Adjusts Moonlight Peaks' post-processing: brightness, contrast, saturation, white balance, glow, vignette and tonemapping. The tweaks are offsets on top of the game's own look, so the day/night color shift keeps working.
 
-Status: in development, not yet tested in game.
+Status: in development.
 
 ## Requirements
 
 - BepInEx 5
-- [Mod Menu](https://www.nexusmods.com/moonlightpeaks/mods/102) (`elsia.modmenu`). Without it, BepInEx skips this mod and logs a missing-dependency error.
+- Optional: [Mod Menu](https://www.nexusmods.com/moonlightpeaks/mods/102) (`elsia.modmenu`) for in-game controls.
 
 ## Use
 
-Pause the game, choose **Mods**, then **Graphics Tweaks**. Changes apply right away.
+With Mod Menu installed, pause the game and choose **Mods → Graphics Tweaks**. Changes apply right away.
+
+To configure the mod by file, launch the game once to generate `BepInEx/config/com.moonlightpeaks.graphicstweaks.cfg`, then quit before editing it. A named `Preset` sets the slider values on launch. Set `Preset = Custom` to use the slider values you enter in the file.
 
 - **Enabled**: turn off to compare with the game's own look.
 - **Preset**: choosing one sets the Color and Effects sliders to its values. Changing any slider switches Preset to the preset those values match, or to **Custom** if they match none. Choosing Custom keeps the current sliders.
@@ -38,7 +40,7 @@ All presets keep Tonemapping at `Game`. Mod Menu shows Preset and the sliders on
 | Effects | `GlowMultiplier` | `1` | 0 to 3 | Multiplies the glow; 0 turns it off |
 | Effects | `Vignette` | `-0.04` | -1 to 0.6 | Vignette offset |
 | Effects | `Tonemapping` | `Game` | Game, None, Neutral, ACES | Keep or replace the game's tonemapping |
-| Debug | `LogValues` | `false` | | Log the active volumes and final values to `BepInEx/LogOutput.log` after each change |
+| Debug | `LogValues` | `false` | | Log the scene volumes and the main camera’s final values at startup and after settings changes |
 
 Slider defaults equal the default preset, so Mod Menu's **Reset to defaults** returns to MoonlitVillage. Settings are stored in `BepInEx/config/com.moonlightpeaks.graphicstweaks.cfg`. Tweaks don't show during the star-gazing minigame, which turns post-processing off.
 
