@@ -3,8 +3,10 @@
 This page covers the mods published on Nexus Mods:
 
 - [FastLaunch](https://www.nexusmods.com/moonlightpeaks/mods/158)
+- [HairstyleLoader](https://www.nexusmods.com/moonlightpeaks/mods/160)
 - [NightfallKit](https://www.nexusmods.com/moonlightpeaks/mods/159)
 - [PortraitPackLoader](https://www.nexusmods.com/moonlightpeaks/mods/157)
+- [WolfCutHair](https://www.nexusmods.com/moonlightpeaks/mods/161), a content pack for HairstyleLoader
 
 Other folders in this repository are in development or are local tools, and this page makes no promises about them.
 
@@ -23,8 +25,12 @@ Each release ships only the mod's own DLL and its own content files. You can bui
 Besides its BepInEx config file in `BepInEx/config/`, each mod writes only these files:
 
 - **FastLaunch:** nothing.
+- **HairstyleLoader:** nothing, and it has no config file. It only reads packs from `BepInEx/plugins/HairstyleLoader/Packs/`.
 - **NightfallKit:** save backups in `BepInEx/NightfallKit/SaveBackups/`.
 - **PortraitPackLoader:** a key dump, `DetectedPortraitKeys.txt`, next to the portrait packs folder.
+- **WolfCutHair:** nothing. It contains no code, only `pack.json`, `hair.mesh` and `icon.png`, which HairstyleLoader reads.
+
+HairstyleLoader's optional Blender add-on (`hairstyle_pack-*.zip`) runs inside Blender, not the game, and is not covered by this page. It writes the pack files you export, to the folder you choose.
 
 ## Not released: GameBridge
 

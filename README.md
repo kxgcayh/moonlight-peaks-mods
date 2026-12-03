@@ -39,7 +39,7 @@ dotnet build SkipIntro/MoonlightPeaks.SkipIntro.csproj
 | [`GraphicsTweaks`](./GraphicsTweaks/) | Color, white balance, glow, vignette and tonemapping presets on top of the game's day/night post-processing; configured through Mod Menu (in development) |
 | [`GameBridge`](./GameBridge/) | **Dev tool, never released.** Local Unix-socket bridge read by the game-observer MCP for debugging |
 | [`NightfallKit`](./NightfallKit/) | Sleep in your coffin from anywhere (go home, sleep, optionally teleport back, with a bat-form transition) and automatic save backups with restore at launch. Never saves outside the game's night-end sequence ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/159)) |
-| [`HairstyleLoader`](./HairstyleLoader/) | Adds new hairstyles from pack folders to character creation and the wardrobe, with Hair Colors and idle sway; includes a Blender add-on for making packs (in development) |
+| [`HairstyleLoader`](./HairstyleLoader/) | Adds new hairstyles from pack folders to character creation and the wardrobe, with Hair Colors and idle sway; includes a Blender add-on for making packs ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/160)) |
 | [`LeanBody`](./LeanBody/) | Slimmer player body (narrower waist, broader shoulders, slimmer legs) with refitted outfits. A Player Body Loader pack, built locally from your own game files (in development) |
 | [`LaunchTimer`](./LaunchTimer/) | Records a timestamped startup timeline to find what slows game launch |
 | [`PlayerBodyLoader`](./PlayerBodyLoader/) | Loads body packs that change the player's body shape and refit clothing to match, in gameplay, character creation and the wardrobe (in development) |
@@ -47,6 +47,6 @@ dotnet build SkipIntro/MoonlightPeaks.SkipIntro.csproj
 | [`OptInGenderCreation`](./OptInGenderCreation/) | Character creation style filter |
 | [`SaveInfo`](./SaveInfo/) | Save file info plugin |
 | [`SkipIntro`](./SkipIntro/) | Skips the intro sequence |
-| [`WolfCutHair`](./WolfCutHair/) | Wolf Cut, a long layered hairstyle with a navy-to-teal gradient. A Hairstyle Loader pack (in development) |
+| [`WolfCutHair`](./WolfCutHair/) | Wolf Cut, a long layered hairstyle with a navy-to-teal gradient. A Hairstyle Loader pack ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/161)) |
 
 Only original mods are tracked. Third-party mods kept here for reference are gitignored.

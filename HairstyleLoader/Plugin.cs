@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace HairstyleLoader;
 
-[BepInPlugin("com.kxgcayh.moonlightpeaks.hairstyleloader", "Hairstyle Loader", "0.1.0")]
+[BepInPlugin("com.kxgcayh.moonlightpeaks.hairstyleloader", "Hairstyle Loader", "0.2.0")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private readonly Dictionary<Guid, LoadedStyle> styles = new();
