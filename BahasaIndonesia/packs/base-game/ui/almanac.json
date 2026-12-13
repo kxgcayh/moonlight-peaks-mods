@@ -1,0 +1,17 @@
+{
+ "almanac-consumption-header": "Nilai Konsumsi",
+ "almanac-cooking-screen-header": "Resep",
+ "almanac-critter-screen-header": "Satwa Kecil",
+ "almanac-deathcause-header": "Penyebab Kematian",
+ "almanac-fish-screen-header": "Ikan",
+ "almanac-growables-screen-header": "Tanaman",
+ "almanac-growingseason-header": "Musim",
+ "almanac-information-header": "Informasi",
+ "almanac-ingredients-header": "Bahan",
+ "almanac-potion-screen-header": "Ramuan",
+ "almanac-soulblob-screen-header": "Soulblob",
+ "almanac-spell-screen-header": "Mantra",
+ "almanac-vampster-screen-header": "Vampster",
+ "almanac-vampster-screen-info": "Vampster {Number}/{Total} di {Room}",
+ "almanac-waterrequirement-header": "Jenis Air"
+}

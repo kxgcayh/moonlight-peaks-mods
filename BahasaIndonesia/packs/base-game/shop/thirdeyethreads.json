@@ -1,0 +1,19 @@
+{
+ "shop-thirdeyethreads-menuhook-text-df29544a-2bd7-4841-4c88-8785ca3c1ea2": "Toko",
+ "shop-thirdeyethreads-promptoption-text-92666be3-6c15-a68a-473c-6c6704d816a8": "Ya, mau (QUANTITY({CoinItem},{ItemDisplayItemPrice}))",
+ "shop-thirdeyethreads-promptoption-text-fd062aa4-fe00-30b6-50c0-30adedef79e1": "Tidak, terima kasih",
+ "shop-thirdeyethreads-setlocalizedtext-text-10797072-6228-2f5b-5c15-3798aceef115": "Sepertinya bawaanmu sudah penuh. Coba kosongkan sedikit tempat.",
+ "shop-thirdeyethreads-setlocalizedtext-text-7459738a-5497-a680-1b44-9e9c1f48c6a3": "Kamu tak perlu tahu apa yang kamu cari. Biarkan kainnya yang menemukanmu.",
+ "shop-thirdeyethreads-setlocalizedtext-text-a1e0c44f-7647-f0eb-2df9-69bbd3c2c68b": "Ayo, coba sesuatu yang baru. Mungkin kamu sendiri akan terkejut.",
+ "shop-thirdeyethreads-setlocalizedtext-text-aaf88484-113f-87d2-488f-2d6602eb8d1d": "*menghela napas* Urusan mode tak bisa diburu-buru, tapi aku senang kalau kamu cepat memilih.",
+ "shop-thirdeyethreads-setlocalizedtext-text-b239ea78-d1f3-2c69-e624-c13b1956b849": "Tolong… beli yang kamu perlukan, lalu pergi.",
+ "shop-thirdeyethreads-setlocalizedtext-text-dd4f3c28-9cda-6440-857b-159f354e0dc0": "Bilang kalau ada yang menarik perhatianmu. Pakaian itu harus bisa menyentuh hatimu.",
+ "shop-thirdeyethreads-setlocalizedtext-text-e92e1ac2-e7e8-efd2-4aac-37f1e1aba095": "Aku akan menjual pakaiannya… tapi kalau robek, kamu urus sendiri.",
+ "shop-thirdeyethreads-setlocalizedtext-text-ecca8fb3-bc8d-d3ea-9b1b-5da2b8e85a8a": "<loc>Moonlight Peaks</loc> punya gayanya sendiri. Aku cuma membantu mewujudkannya.",
+ "shop-thirdeyethreads-speech-text-05bfdb82-f8fd-ceaa-8a52-1a47d8d062b4": "{Aras} sedang tidak mau berjualan denganmu.",
+ "shop-thirdeyethreads-speech-text-7763a362-dbff-ec04-1252-f17dd9151267": "Beli {Item} ini seharga QUANTITY({CoinItem},{ItemDisplayItemPrice})?",
+ "shop-thirdeyethreads-speech-text-85da9c24-29e8-6e96-d39b-10819633efd6": "Barang ini sudah terjual. Stok baru tiba <time>besok</time>!",
+ "shop-thirdeyethreads-speech-text-888cc840-4325-9a41-921b-0f7139cca96f": "{Aras} sedang tidak bekerja.",
+ "shop-thirdeyethreads-speech-text-d85900a1-a228-a11f-1ae1-ba1fa5c5254a": "Terima kasih!",
+ "shop-thirdeyethreads-speech-text-f2c77727-f069-796f-7a8d-5c675738b2b9": "{Aras} sedang tidak bekerja."
+}

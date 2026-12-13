@@ -1,0 +1,15 @@
+{
+ "iteminfodisplay-creaturebuilding-spotcount": "Menampung {Amount} Hewan",
+ "iteminfodisplay-growable-grow-text": "Tumbuh dalam {GrowTime} malam.",
+ "iteminfodisplay-growable-plantabletarget-text": "Tanam di {Target}.",
+ "iteminfodisplay-growable-producesellprice-text": "Hasil panen dijual seharga {Amount} per buah.",
+ "iteminfodisplay-growable-regrow-text": "Tumbuh kembali dalam {RegrowTime} malam setelah dipanen.",
+ "iteminfodisplay-growable-seedbuyprice-text": "Harga benih {Amount} per butir.",
+ "iteminfodisplay-growable-watertype-text": "Butuh {Spell} untuk disiram.",
+ "iteminfodisplay-growable-yield-text": "Menghasilkan {ProduceAmount} per panen.",
+ "iteminfodisplay-inventoryupgrade-size": "{Amount} Slot Inventaris",
+ "iteminfodisplay-magicrequirements-mana-text": "Butuh {Amount} ICON(mana) untuk dirapalkan.",
+ "iteminfodisplay-magicrequirements-spellcasting-text": "Perlu kemampuan merapal mantra.",
+ "iteminfodisplay-magicrequirements-wand-text": "Butuh {Item}.",
+ "iteminfodisplay-price-sellprice-text": "Harga jual {Amount} per unit."
+}

@@ -11,9 +11,10 @@ namespace MoonlightPeaks.BahasaIndonesia
     /// Reads translation packs. Each pack is a folder with:
     /// - pack.json: {"id","name","version","priority","gameVersion","style"} (optional). A pack with a "style"
     ///   (e.g. "Jaksel") loads only when General.Style selects it; a pack without one always loads.
-    /// - any *.json: {"key": "teks"}
-    /// - _source-hashes.json (optional): {"key": "&lt;sha1 of the English text, first 12 hex&gt;"}, so a line whose
-    ///   English changed in a game update can be detected. Files starting with "_" are metadata, not text.
+    /// - any *.json, in any subfolder: {"key": "teks"}. The shipped packs use one folder per category and one file
+    ///   per character, quest or festival (dailyconversation/hosutae.json); the loader does not depend on that layout.
+    /// - _source-hashes.json (optional, any folder): {"key": "&lt;sha1 of the English text, first 12 hex&gt;"}, so a line
+    ///   whose English changed in a game update can be detected. Files starting with "_" are metadata, not text.
     /// Packs apply in ascending priority, so a higher priority overrides a lower one.
     /// </summary>
     internal static class PackLoader
@@ -74,7 +75,14 @@ namespace MoonlightPeaks.BahasaIndonesia
 
             foreach (var pack in LoadedPacks.OrderBy(p => p.Priority).ThenBy(p => p.Id, StringComparer.Ordinal))
             {
-                var hashes = ReadMap(Path.Combine(pack.Folder, "_source-hashes.json")) ?? new Dictionary<string, string>();
+                var hashes = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var file in Directory.GetFiles(pack.Folder, "_source-hashes.json", SearchOption.AllDirectories)
+                             .OrderBy(f => f, StringComparer.Ordinal))
+                {
+                    var map = ReadMap(file);
+                    if (map == null) continue;
+                    foreach (var kv in map) hashes[kv.Key] = kv.Value;
+                }
                 int count = 0;
                 foreach (var file in Directory.GetFiles(pack.Folder, "*.json", SearchOption.AllDirectories)
                              .Where(IsTextFile)

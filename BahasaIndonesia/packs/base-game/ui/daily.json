@@ -1,0 +1,16 @@
+{
+ "daily-update-calendar-screen-event-birthday": "Malam ini ulang tahun {Npc}.",
+ "daily-update-calendar-screen-event-date": "Malam ini kamu berkencan dengan {Npc}!",
+ "daily-update-calendar-screen-event-festival": "Malam ini ada Festival {Name}!",
+ "daily-update-calendar-screen-event-wedding": "Malam ini <b>pernikahanmu</b>!",
+ "daily-update-calendar-screen-event-wedding-anniversary": "Malam ini <b>hari jadi pernikahanmu</b>!",
+ "daily-update-calendar-screen-year": "Tahun {Year}",
+ "daily-update-income-screen-header": "Pendapatan",
+ "daily-update-income-screen-no-content": "Kamu tidak menjual apa pun malam ini.",
+ "daily-update-relationship-screen-header": "Hubungan",
+ "daily-update-relationship-screen-no-content": "Tidak ada perubahan hubungan.",
+ "daily-update-screen-game-saved": "Permainan disimpan.",
+ "daily-update-screen-title": "Malam ke-{Night} pada {Season}, Tahun {Year}",
+ "daily-update-unlock-screen-header": "Yang Baru Dibuka",
+ "daily-update-unlock-screen-no-content": "Tidak ada barang baru yang dibuka."
+}

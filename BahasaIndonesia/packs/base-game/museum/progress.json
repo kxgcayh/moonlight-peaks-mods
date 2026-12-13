@@ -1,0 +1,6 @@
+{
+ "museum-progress-screen-completed-text": "Koleksi museum lengkap!",
+ "museum-progress-screen-header": "Progres Museum",
+ "museum-progress-screen-progress-text": "Status koleksi:",
+ "museum-progress-screen-widget-progress-text": "{Name}: <b>{Current}/{Total}</b>"
+}

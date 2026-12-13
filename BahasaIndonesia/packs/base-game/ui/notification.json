@@ -1,0 +1,11 @@
+{
+ "notification-screen-additem-overflow-notification": "Inventarismu penuh. Barang dikirim ke rumahmu.",
+ "notification-screen-calendar-day-fully-booked-notification": "Jadwal malam ini sudah penuh.",
+ "notification-screen-carddeck-cards-full-notification": "Dek hanya bisa memuat hingga {DeckCardCountMax} kartu.",
+ "notification-screen-carddeck-not-editable-notification": "Dek tidak bisa diedit.",
+ "notification-screen-carddeck-not-enough-cards-owned-notification": "Kamu tidak punya salinan lain dari kartu ini.",
+ "notification-screen-carddeck-same-card-limit-notification": "Dek hanya bisa memuat hingga {DeckSameCardMax} salinan kartu yang sama.",
+ "notification-screen-interaction-labels-disabled-notification": "Label interaksi dinonaktifkan. Lihat Pengaturan.",
+ "notification-screen-not-able-to-spawn-crate-notification": "Barang tidak bisa ditempatkan karena lahanmu penuh.",
+ "notification-screen-npc-breakup-notification": "{Npc} memutuskan hubungan denganmu."
+}

@@ -1,0 +1,11 @@
+{
+ "shop-lunacreatures-namenewcreature-text-cd915373-2b16-6547-b94a-d5dca224bada": "{ShopItem}, pilihan bagus! Pilihkan nama sebelum kuantar ke lahanmu!",
+ "shop-lunacreatures-prompt-text-df9dfab7-8e3c-257a-2b31-048f7c3a71ab": "Beli {Item} ini seharga QUANTITY({CoinItem},{ItemDisplayItemPrice})?",
+ "shop-lunacreatures-promptoption-text-a21b40a7-a427-ca00-0d0f-12f93ff93cb6": "Tidak, terima kasih.",
+ "shop-lunacreatures-promptoption-text-aa7b329c-9a2c-1afb-276d-e0762e8ff0ae": "Ya, mau! (QUANTITY({CoinItem},{ItemDisplayItemPrice}))",
+ "shop-lunacreatures-speech-text-3275992e-7f6d-e072-18a9-cf0b8c763e30": "Dia akan menunggumu kembali!",
+ "shop-lunacreatures-speech-text-480b0d97-d43f-b5e3-dac5-06dcfbda714a": "<b>{CreatureName}</b>, nama yang lucu sekali! Aku akan langsung mengantarnya ke lahanmu!",
+ "shop-lunacreatures-speech-text-9a15fce3-f7a3-37b2-aac6-ad346d8aff73": "Maaf, Sayang. Kamu perlu membangun {Item_Barn} dulu sebelum bisa membawa pulang hewan.",
+ "shop-lunacreatures-speech-text-ca3e4123-57f3-7755-0315-e60a88653fdd": "Aduh, {ShopItem} ini sedih sekali!",
+ "shop-lunacreatures-speech-text-ef25f7f6-cca6-59a6-67f5-2d9f6fbbf82e": "Coba bicara dengan {Ridge}. Aku yakin dia mau membantumu."
+}

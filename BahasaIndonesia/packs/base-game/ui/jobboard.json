@@ -1,0 +1,9 @@
+{
+ "jobboard-screen-accept-job": "Terima Pekerjaan",
+ "jobboard-screen-header": "Pekerjaan dari Albertus",
+ "jobboard-screen-job-confirmation": "Maaau ambil pekerjaan ini?",
+ "jobboard-screen-no-jobs-header": "Saat ini ada",
+ "jobboard-screen-no-jobs-subtitle": "Silakan kembali nanti!",
+ "jobboard-screen-no-jobs-text": "Tidak ada pekerjaan",
+ "jobboard-screen-time-limit": "Batas waktu: <br>{Days} malam"
+}

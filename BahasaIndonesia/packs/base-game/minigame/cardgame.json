@@ -1,0 +1,9 @@
+{
+ "minigame-cardgame-card-discovered": "Kemampuan kartu baru ditemukan!",
+ "minigame-cardgame-instruction-play-another-card": "Mainkan kartu lain.",
+ "minigame-cardgame-match-result-draw": "Seri",
+ "minigame-cardgame-match-result-loss": "Kalah",
+ "minigame-cardgame-match-result-text": "Pertandingan {Result}!",
+ "minigame-cardgame-match-result-win": "Menang",
+ "minigame-cardgame-onplay-prefix": "Saat Dimainkan"
+}

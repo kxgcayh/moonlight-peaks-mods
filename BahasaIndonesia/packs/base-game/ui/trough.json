@@ -1,0 +1,5 @@
+{
+ "trough-screen-consume": "Hewan di kandang ini menghabiskan {Amount} pakan per malam.",
+ "trough-screen-duration": "Pakan cukup untuk {Nights} malam.",
+ "trough-screen-no-animals": "Belum ada hewan di kandang ini."
+}

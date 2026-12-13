@@ -1,0 +1,21 @@
+{
+ "relationshipstatus-daily-update-next-status-override-text-a5630236-92ce-47cb-99e8-854cb433c407": "{Npc} sudah tidak GENDER({Npc}, <b>Terluka</b>)",
+ "relationshipstatus-daily-update-status-text-52ea9eb5-26c1-471d-90ff-2cff24e71777": "{Npc} kini GENDER({Npc}, <b>Pasangan Vampir</b>)-mu",
+ "relationshipstatus-daily-update-status-text-5dd0f746-ddc3-4f36-9c2c-56950e8ae3e2": "{Npc} kini GENDER({Npc}, <b>Pasangan</b>)-mu",
+ "relationshipstatus-daily-update-status-text-c1852221-70f8-4182-93ca-2a5268bdf2f5": "{Npc} kini GENDER({Npc}, <b>Teman</b>)-mu",
+ "relationshipstatus-daily-update-status-text-cd8aebc8-aef3-4088-bbb4-0f5de7bffcfc": "{Npc} kini GENDER({Npc}, <b>Tunangan</b>)-mu",
+ "relationshipstatus-daily-update-status-text-d079a197-a2d1-4af8-bdab-179d2e3df527": "Kamu dan {Npc} kini GENDER({Npc}, <b>Berpacaran</b>)",
+ "relationshipstatus-daily-update-status-text-f0fb5386-071f-4122-b20a-673972f64bd2": "{Npc} kini GENDER({Npc}, <b>Pasangan Nikah</b>)-mu",
+ "relationshipstatus-localized-title-498acdf5-4e78-4be7-afcc-ad6260bdf8d6": "Kenalan",
+ "relationshipstatus-localized-title-4df06b01-3e7f-4136-b5c2-c5b1fd8396c1": "Snek",
+ "relationshipstatus-localized-title-52ea9eb5-26c1-471d-90ff-2cff24e71777": "Pasangan Vampir",
+ "relationshipstatus-localized-title-56a4c6f5-d0f3-41a6-982c-8a250fbdd21d": "Hantu",
+ "relationshipstatus-localized-title-5dd0f746-ddc3-4f36-9c2c-56950e8ae3e2": "Pasangan",
+ "relationshipstatus-localized-title-984d4e71-2b9f-438e-bac4-1e72eaa184da": "Kodok",
+ "relationshipstatus-localized-title-a5630236-92ce-47cb-99e8-854cb433c407": "Terluka",
+ "relationshipstatus-localized-title-ba668905-28bd-41b3-9120-ff88de71aff3": "Keluarga",
+ "relationshipstatus-localized-title-c1852221-70f8-4182-93ca-2a5268bdf2f5": "Teman",
+ "relationshipstatus-localized-title-cd8aebc8-aef3-4088-bbb4-0f5de7bffcfc": "Tunangan",
+ "relationshipstatus-localized-title-d079a197-a2d1-4af8-bdab-179d2e3df527": "Berpacaran",
+ "relationshipstatus-localized-title-f0fb5386-071f-4122-b20a-673972f64bd2": "Pasangan Nikah"
+}

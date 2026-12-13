@@ -11,8 +11,8 @@ Copy the `BahasaIndonesia` folder into `BepInEx/plugins/`, so you have:
 ```text
 BepInEx/plugins/BahasaIndonesia/MoonlightPeaks.BahasaIndonesia.dll
 BepInEx/plugins/BahasaIndonesia/packs/base-game/pack.json
-BepInEx/plugins/BahasaIndonesia/packs/base-game/id.json
-BepInEx/plugins/BahasaIndonesia/packs/jaksel/pack.json   (optional slang style, see General.Style)
+BepInEx/plugins/BahasaIndonesia/packs/base-game/<category>/*.json
+BepInEx/plugins/BahasaIndonesia/packs/jaksel/...   (optional slang style, see General.Style)
 ```
 
 Start the game and pick **Bahasa Indonesia** under Settings > Gameplay > Language. Text that isn't translated yet shows in English. On a system set to Indonesian (`id-ID`), the game may pick it automatically on first launch.
@@ -21,8 +21,10 @@ Start the game and pick **Bahasa Indonesia** under Settings > Gameplay > Languag
 
 Each folder under `packs/` is one pack:
 - `pack.json`: `{"id", "name", "version", "priority", "gameVersion", "style"}`. Packs apply in ascending priority; a higher priority overrides a lower one for the same key. A pack with a `style` loads only when `General.Style` selects it; a pack without one always loads.
-- Any other `*.json`: `{"<localization key>": "teks"}`.
-- `_source-hashes.json` (optional): a short hash of the English text each line was translated from. Files starting with `_` are metadata, not text.
+- Any other `*.json`, in any subfolder: `{"<localization key>": "teks"}`.
+- `_source-hashes.json` (optional, in any folder): a short hash of the English text each line was translated from. Files starting with `_` are metadata, not text.
+
+The shipped packs are split by key: large categories get a folder with one file per character, quest or festival (`dailyconversation/hosutae.json`, `quest/familyreunion.json`), and the rest go to `ui/<prefix>.json` (`ui/menu.json`). Each folder has its own `_source-hashes.json`. The translation tools write this layout; the mod reads any layout.
 
 Packs contain only Indonesian text keyed by the game's localization keys, never the game's English text.
 

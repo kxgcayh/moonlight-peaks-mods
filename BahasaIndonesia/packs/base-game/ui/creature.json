@@ -1,0 +1,16 @@
+{
+ "creature-building-ledger-screen-list-tab-fodder": "{CreatureName} makan {FodderAmount} pakan per malam.",
+ "creature-building-ledger-screen-list-tab-subtitle": "Bangunan ini masih punya {Spots} tempat kosong.",
+ "creature-building-ledger-screen-rename-tab-header": "Pilih nama",
+ "creature-building-ledger-screen-rename-tab-subtitle": "Apa nama baru untuk {CreatureName}?",
+ "creature-building-ledger-screen-sell-tab-header": "Jual {CreatureName}",
+ "creature-building-ledger-screen-sell-tab-subtitle": "Yakin ingin menjual {CreatureName} seharga {Amount}? Kamu tidak akan bertemu dengannya lagi!",
+ "creature-building-selection-screen-description-available-moving": "{BuildingName} ini masih punya {BuildingSpots} tempat kosong.\nPindahkan {CreatureName} ke {BuildingName} ini?",
+ "creature-building-selection-screen-description-available-new": "{BuildingName} ini masih punya {BuildingSpots} tempat kosong.\nTempatkan {CreatureName} milikmu di {BuildingName} ini?",
+ "creature-building-selection-screen-description-unavailable": "{BuildingName} ini masih punya {BuildingSpots} tempat kosong.",
+ "creature-naming-screen-description": "Beri nama {CreatureName} barumu! Kamu bisa mengganti namanya nanti.",
+ "creature-produce-interaction-milk": "Ambil susu",
+ "creature-produce-interaction-wool": "Ambil wol",
+ "creature-shout-text-2e4da4ed-8ed6-a7c3-4400-08039c4ea24c": "Aku tidak bisa menjangkaunya.",
+ "creature-shout-text-8636b9f4-0395-dd69-e09a-2f3de80aedd3": "Aku tidak bisa melakukannya sekarang."
+}

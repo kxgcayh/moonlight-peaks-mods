@@ -52,9 +52,12 @@
   <!-- Plugin DLL and packs go to BepInEx/plugins/BahasaIndonesia/ -->
   <ItemGroup>
     <PackFiles Include="packs/**/*.json" />
+    <!-- Every pack folder shipped here; its installed copy is replaced whole so no stale file keeps old text. -->
+    <ShippedPack Include="$([System.IO.Directory]::GetDirectories('$(MSBuildProjectDirectory)/packs'))" />
   </ItemGroup>
   <Target Name="CopyToPlugins" AfterTargets="Build">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginsDir)/BahasaIndonesia" />
+    <RemoveDir Directories="@(ShippedPack->'$(PluginsDir)/BahasaIndonesia/packs/%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(PackFiles)" DestinationFolder="$(PluginsDir)/BahasaIndonesia/packs/%(RecursiveDir)" />
     <Message Importance="High" Text="Copied $(TargetFileName) and packs to $(PluginsDir)/BahasaIndonesia" />
   </Target>

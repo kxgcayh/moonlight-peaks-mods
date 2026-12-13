@@ -1,0 +1,10 @@
+{
+ "minigame-giftexchange-intro": "Selamat datang di Pakkeleg!\nDi permainan ini, para peserta melempar dadu untuk mengambil, mengoper, atau mencuri hadiah perayaan.\nKumpulkan hadiah sebanyak mungkin!",
+ "minigame-giftexchange-outro": "Terima kasih sudah bermain! Sampai jumpa lagi.",
+ "minigame-giftexchange-player-turn-to-roll": "Giliranmu melempar dadu!",
+ "minigame-giftexchange-steal-explanation": "Semua hadiah sudah dibagikan!\nSekarang, ronde yang biasanya berakhir dengan air mata!\nJika dadumu menunjukkan {PassMin} atau {PassMax}, oper satu hadiah ke sebelah kiri.\nJika dadumu menunjukkan {StealMin} atau {StealMax}, rebut hadiah dari peserta lain!",
+ "minigame-giftexchange-take-explanation": "Saatnya melempar dadu!\nJika dadumu menunjukkan {TakeMin} atau {TakeMax}, ambil satu hadiah dari tumpukan.",
+ "minigame-giftexchange-unwrap-01": "Sudah banyak yang kulihat... Tapi koleksi ini? Memanjakan semua mataku.",
+ "minigame-giftexchange-unwrap-02": "Sudah banyak harta yang disaksikan mata-mataku... Tapi yang ini benar-benar memikat mata!",
+ "minigame-giftexchange-unwrap-03": "Banyak sekali benda berkilau! Aku sampai bingung mau lihat ke mana!"
+}
