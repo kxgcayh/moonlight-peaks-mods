@@ -56,7 +56,7 @@ Style rules:
 - Address the player as **kamu**.
 - Keep character, place and creature names, and game-specific terms (Nokturna, Hellkitten); translate generic words.
 - Keep `{tokens}`, `<tags>`, input icons and line breaks exactly as in English.
-- Polish with the [humanizer-id](https://github.com/apissaj/humanizer-id) localization rules (`humanizer-id-terjemahan-lokalisasi`).
+- Keep the cozy tone: warm, everyday Indonesian over formal or textbook wording. See `tools/translation/TRANSLATION-GUIDE.md` in the workspace for the full rules.
 
 ## Build
 
