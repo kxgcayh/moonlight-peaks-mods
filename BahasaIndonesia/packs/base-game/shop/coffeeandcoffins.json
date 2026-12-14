@@ -2,19 +2,19 @@
  "shop-coffeeandcoffins-promptoption-text-95eb9643-fbd5-493b-9be6-dd8a9d961bb0": "Ya, mau (QUANTITY({CoinItem},{ItemDisplayItemPrice}))",
  "shop-coffeeandcoffins-promptoption-text-f3d69b07-f432-4354-b449-8edb47f7e84d": "Tidak, terima kasih",
  "shop-coffeeandcoffins-setlocalizedtext-text-1d2c111f-ca5b-ded8-b0f3-02af94627d01": "Aku jarang basa-basi. Tapi senang rasanya bertemu wajah yang kukenal.",
- "shop-coffeeandcoffins-setlocalizedtext-text-1d86b71b-449e-9505-bc45-15886e8d750f": "Cuma kopi… Pilih saja.",
+ "shop-coffeeandcoffins-setlocalizedtext-text-1d86b71b-449e-9505-bc45-15886e8d750f": "Cuma kopi… Pilih aja.",
  "shop-coffeeandcoffins-setlocalizedtext-text-3dd3b1ea-5b3b-eacd-acbd-ad896a87e45c": "Butuh pelukan dalam secangkir minuman? Aku punya yang pas.",
  "shop-coffeeandcoffins-setlocalizedtext-text-5b44b494-904e-a2ef-9d1d-ad31315f60b2": "“Tapi ngopi dulu.” Itu aturannya.",
  "shop-coffeeandcoffins-setlocalizedtext-text-7bab2d8f-4ac7-15b9-cea8-85d5408a801b": "Oh! Sepertinya bawaanmu kebanyakan. Coba rapikan sedikit?",
  "shop-coffeeandcoffins-setlocalizedtext-text-7eb3b32e-b41f-2819-90d1-40001c2fff25": "Aku menyiapkan menu hari ini sambil memikirkan hal-hal yang menyenangkan.",
- "shop-coffeeandcoffins-setlocalizedtext-text-ba2fc9b8-45b5-cf7e-6943-e1e9ab7de716": "Ada yang bilang cinta bukan bahan masakan. Aku tidak setuju.",
+ "shop-coffeeandcoffins-setlocalizedtext-text-ba2fc9b8-45b5-cf7e-6943-e1e9ab7de716": "Ada yang bilang cinta bukan bahan masakan. Aku nggak setuju.",
  "shop-coffeeandcoffins-setlocalizedtext-text-ccdb558f-a17b-2621-0a79-f2b84404f2c2": "Kopi hari ini kuat. Enak, kok.",
  "shop-coffeeandcoffins-setlocalizedtext-text-dd6efe53-057e-1010-7841-b31499bde686": "Rasanya hari ini cocok buat kopi hitam.",
  "shop-coffeeandcoffins-setlocalizedtext-text-ff6c4dff-0d24-372d-a936-12c1b3363cb7": "Inventarismu penuh. Kosongkan sedikit tempat, lalu kembali.",
  "shop-coffeeandcoffins-speech-text-5d1bd638-a95f-4b5d-92cf-6ea5caed7ef9": "Terima kasih!",
- "shop-coffeeandcoffins-speech-text-675f23f3-0879-4112-80d9-2d3f20f66f08": "{Evan} sedang tidak bekerja.",
+ "shop-coffeeandcoffins-speech-text-675f23f3-0879-4112-80d9-2d3f20f66f08": "{Evan} lagi nggak kerja.",
  "shop-coffeeandcoffins-speech-text-8199681a-977c-4904-55f7-db859a4104f7": "Toko peti mati sedang tutup!",
  "shop-coffeeandcoffins-speech-text-ac17c171-0627-4d00-8208-fbe28906e286": "Beli {Item} ini seharga QUANTITY({CoinItem},{ItemDisplayItemPrice})?",
  "shop-coffeeandcoffins-speech-text-b3ccd511-a2e1-4eee-a60d-e491b999147e": "Barang ini sudah dibeli. Coba cek lagi <time>besok</time>!",
- "shop-coffeeandcoffins-speech-text-f9287fdc-5754-2d48-a40d-136ecd25f6fe": "{Evan} sedang tidak mau berjualan denganmu."
+ "shop-coffeeandcoffins-speech-text-f9287fdc-5754-2d48-a40d-136ecd25f6fe": "{Evan} lagi nggak mau jualan sama kamu."
 }

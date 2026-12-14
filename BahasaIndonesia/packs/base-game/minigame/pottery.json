@@ -2,7 +2,7 @@
  "minigame-pottery-date-item-name": "Vas buatan {Date}",
  "minigame-pottery-name-item-description": "Apa nama untuk vasmu?",
  "minigame-pottery-parallelprompt-text-519c1759-94e8-96b2-97d1-6442972d8dc9": "Bagus, {Player}. Kamu puas dengan hasilnya?",
- "minigame-pottery-prompt-finish": "Vasmu sudah selesai?",
+ "minigame-pottery-prompt-finish": "Vasmu udah selesai?",
  "minigame-pottery-prompt-finish-date": "Kamu puas dengan hasilnya?",
  "minigame-pottery-prompt-reset": "Yakin ingin mulai dari awal?",
  "minigame-pottery-prompt-text-2bd1bf64-6916-cf96-3beb-c3217be5c1b2": "Ini Tempat Tembikar. Kamu bisa membuat vas sendiri di sini.",
@@ -11,6 +11,6 @@
  "minigame-pottery-promptoption-text-231e4ac1-10d9-d99a-7b6a-a2e472292978": "Belum.",
  "minigame-pottery-promptoption-text-88bab7eb-c364-7198-b956-d3b189667821": "(Buat vas.) (QUANTITY({Item_Coin},{Amount_Price}))",
  "minigame-pottery-promptoption-text-c3467c46-a77f-46f8-235f-6d7ab9e2c3f3": "(Pergi.)",
- "minigame-pottery-promptoption-text-f5138494-ff8d-5414-8ed1-4ec84ae2bec5": "Ya, sudah selesai. (QUANTITY({Item_Coin},{Amount_Price}))",
+ "minigame-pottery-promptoption-text-f5138494-ff8d-5414-8ed1-4ec84ae2bec5": "Ya, udah selesai. (QUANTITY({Item_Coin},{Amount_Price}))",
  "minigame-pottery-promptoption-text-f9f5d3e5-1593-aaa6-a7c4-d7858c2f70f4": "(Buat vas.) (QUANTITY({Item_Coin},{Amount_Price}))"
 }

@@ -59,6 +59,9 @@ Style rules:
 - Keep character, place and creature names, and game-specific terms (Nokturna, Hellkitten); translate generic words.
 - Keep `{tokens}`, `<tags>`, input icons and line breaks exactly as in English.
 - Keep the cozy tone: warm, everyday Indonesian over formal or textbook wording. See `tools/translation/TRANSLATION-GUIDE.md` in the workspace for the full rules.
+- Casual characters speak casually (nggak, udah, aja, banget, makasih). Formal or archaic characters keep their register: Death, the gods, the Love Demon, Dragan, Orlock, Vlad, Laveau and Viktor. UI text stays formal.
+
+The base pack has had a full cozy style pass. To revise existing lines, use `mp_translate.py split --revise` and `cozy_review.py` (described in the guide).
 
 ## Build
 

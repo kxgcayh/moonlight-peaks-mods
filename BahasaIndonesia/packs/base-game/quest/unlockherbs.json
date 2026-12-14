@@ -1,5 +1,5 @@
 {
- "quest-unlockherbs-menuhook-text-bb9d6eb2-1f58-b9cf-1af2-920849ae4b73": "Aku sudah bawa {powder}",
+ "quest-unlockherbs-menuhook-text-bb9d6eb2-1f58-b9cf-1af2-920849ae4b73": "Aku udah bawa {powder}",
  "quest-unlockherbs-questobjective-localizedtitle-24a88671-aecd-e501-6161-44fb40ccca75": "Antarkan {powder} ke {Luna}",
  "quest-unlockherbs-speech-text-24d2535e-1697-bc06-6c42-7df21d0872a2": "Sampai jumpa lagi!",
  "quest-unlockherbs-speech-text-254dd41a-2b2f-4401-16c1-d9087c4b1494": "Gila, kan?",
@@ -21,7 +21,7 @@
  "quest-unlockherbs-speech-text-a4a0a03d-2d9f-4889-abc1-14b5c0289af7": "Maukah kamu memakai {mortar, Mortar} itu dan membuatkan {powder} untukku?",
  "quest-unlockherbs-speech-text-b054412f-d431-b351-9a3a-5f3917331ded": "Di situlah benda-benda ini berperan!",
  "quest-unlockherbs-speech-text-ceefbd0d-9d23-87e7-488d-7bd777e7df42": "Perawatannya memang agak ekstra, tapi hasilnya sepadan banget!",
- "quest-unlockherbs-speech-text-d4f0b74a-2541-42be-9e2f-69c3ab476154": "Begitu dipanen, herba nggak bisa langsung dicemplungkan begitu saja ke dalam ramuan.",
+ "quest-unlockherbs-speech-text-d4f0b74a-2541-42be-9e2f-69c3ab476154": "Begitu dipanen, herba nggak bisa langsung dicemplungkan gitu aja ke dalam ramuan.",
  "quest-unlockherbs-startquest-localizeddescription-61dc6198-9e93-424f-8e08-36c05042ff83": "Eksperimen ramuan terbaru {Luna} membutuhkan {powder}. Aku harus menanam <item>Nightshade</item>, mengeringkannya di <item>Rak Pengering</item>, lalu menumbuknya di <item>Lesung</item>.",
  "quest-unlockherbs-startquest-localizedtitle-61dc6198-9e93-424f-8e08-36c05042ff83": "Kebutuhan akan Herba"
 }

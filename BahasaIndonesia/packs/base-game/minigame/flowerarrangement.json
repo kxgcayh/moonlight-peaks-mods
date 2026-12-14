@@ -3,12 +3,12 @@
  "minigame-flowerarrangement-date-item-name": "Buket buatan {Date}",
  "minigame-flowerarrangement-name-item-description": "Apa nama untuk buketmu?",
  "minigame-flowerarrangement-no-flowers-selected": "Bagaimana kalau ditambah beberapa bunga?",
- "minigame-flowerarrangement-parallelprompt-text-f622090b-a226-73f5-b1f0-aff237271d77": "Cantik sekali rangkaiannya! Menurutmu sudah selesai, {Player}?",
- "minigame-flowerarrangement-prompt-finish": "Buketmu sudah selesai?",
+ "minigame-flowerarrangement-parallelprompt-text-f622090b-a226-73f5-b1f0-aff237271d77": "Cantik banget rangkaiannya! Menurutmu udah selesai, {Player}?",
+ "minigame-flowerarrangement-prompt-finish": "Buketmu udah selesai?",
  "minigame-flowerarrangement-prompt-finish-date": "Kamu puas dengan pilihan bunganya?",
  "minigame-flowerarrangement-prompt-text-97235f5d-c946-4ccc-bd0e-fe4632f70a09": "Ini <loc>Bloom Boutique Stand</loc>. Ada banyak bunga warna-warni untuk dirangkai.",
  "minigame-flowerarrangement-promptoption-text-1daaf29c-1662-c123-5ef2-a7046b881532": "Belum.",
  "minigame-flowerarrangement-promptoption-text-5e4fc302-4ee4-4f85-b530-497162ea07de": "(Pergi.)",
  "minigame-flowerarrangement-promptoption-text-9175e8b8-0bbb-4a77-bdc0-36bb9eeb2e43": "(Buat rangkaian bunga.)",
- "minigame-flowerarrangement-promptoption-text-d2583416-970d-1989-daab-34961ee50c4b": "Ya, sudah selesai. (QUANTITY({Item_Coin},{Amount_Price}))"
+ "minigame-flowerarrangement-promptoption-text-d2583416-970d-1989-daab-34961ee50c4b": "Ya, udah selesai. (QUANTITY({Item_Coin},{Amount_Price}))"
 }
