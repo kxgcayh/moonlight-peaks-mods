@@ -84,5 +84,5 @@ Don't change the pack ID. The game uses it to remember which hairstyle a save ha
 ## Status
 
 - Not released yet.
-- Tested in game on macOS: it loads and equips. Windows is untested.
+- Tested in game 1.3.9 on macOS: it loads and equips. Windows is untested.
 - In Blender checks no scalp shows and the tail clears a test dress. Capes and high collars have not been checked one by one.

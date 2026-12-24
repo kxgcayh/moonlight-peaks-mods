@@ -1,6 +1,6 @@
 # Wolf Cut
 
-A new hairstyle for Moonlight Peaks: a long wolf cut with swept bangs, loose face-framing locks, side layers that fall over the ears, a tapered back, and a navy-to-teal gradient.
+A new hairstyle for Moonlight Peaks: a long wolf cut with swept bangs, a full, choppy cap of layers over the ears, face-framing locks, a wispy tail past the shoulders, and a navy-to-teal gradient.
 
 ## For players
 
@@ -105,5 +105,5 @@ Don't change the `id` in `pack/pack.json`. The game uses it to remember which ha
 - Tested on macOS. Windows is untested.
 - The hair follows head and body animation.
 - Reloading a save with Wolf Cut equipped keeps the hairstyle.
-- Rebuilt after 0.1.0: the sides, back, face-framing locks and icon. In Blender checks no scalp shows and the hair clears a test dress. This version is not yet checked in game, including how the longer tail moves and whether it clips capes or high collars.
+- 0.2.0 rebuilt the sides, back, face-framing locks and icon. Tested in game 1.3.9 on macOS: it loads, equips and all 46 pieces follow the character. The longer tail has not been checked with every cape and high collar.
 - Not yet checked: fit with every body preset and outfit, and removing the pack after saving with it equipped.

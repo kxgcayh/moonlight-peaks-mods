@@ -84,5 +84,5 @@ Don't change the pack ID. The game uses it to remember which hairstyle a save ha
 ## Status
 
 - Not released yet.
-- Tested in game on macOS: it loads and equips, and the braid rests over the left shoulder. Windows is untested.
+- Tested in game 1.3.9 on macOS: it loads and equips, and the braid rests over the left shoulder. Windows is untested.
 - In Blender checks no scalp shows and the braid clears a test dress. Other outfits, capes and high collars have not been checked one by one.
