@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "527b0700-dc5e-4cc5-9c1f-ebc06830e84d",
+  "displayName": "Side Braid",
+  "colors": [
+    {
+      "name": "Black",
+      "color": "#1E1A1C"
+    },
+    {
+      "name": "Dark Brown",
+      "color": "#4A2F22"
+    },
+    {
+      "name": "Chestnut",
+      "color": "#7A4A2C"
+    },
+    {
+      "name": "Auburn",
+      "color": "#8C3A22"
+    },
+    {
+      "name": "Blonde",
+      "color": "#D2AE6E"
+    },
+    {
+      "name": "Silver",
+      "color": "#C4C4CC"
+    },
+    {
+      "name": "Midnight Blue",
+      "color": "#0E285E"
+    },
+    {
+      "name": "Violet",
+      "color": "#3B1C51"
+    },
+    {
+      "name": "Rose",
+      "color": "#A8506E"
+    }
+  ],
+  "rig": {
+    "sway": true,
+    "swayAmount": 0.4,
+    "frontLocks": 0.3
+  }
+}
