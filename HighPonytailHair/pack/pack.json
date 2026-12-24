@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "74f75895-b084-4879-89d9-7e2a58864083",
+  "displayName": "High Ponytail",
+  "colors": [
+    {
+      "name": "Black",
+      "color": "#1E1A1C"
+    },
+    {
+      "name": "Dark Brown",
+      "color": "#4A2F22"
+    },
+    {
+      "name": "Chestnut",
+      "color": "#7A4A2C"
+    },
+    {
+      "name": "Auburn",
+      "color": "#8C3A22"
+    },
+    {
+      "name": "Blonde",
+      "color": "#D2AE6E"
+    },
+    {
+      "name": "Silver",
+      "color": "#C4C4CC"
+    },
+    {
+      "name": "Midnight Blue",
+      "color": "#0E285E"
+    },
+    {
+      "name": "Violet",
+      "color": "#3B1C51"
+    },
+    {
+      "name": "Rose",
+      "color": "#A8506E"
+    }
+  ],
+  "rig": {
+    "sway": true,
+    "swayAmount": 1,
+    "frontLocks": 0.4
+  }
+}
