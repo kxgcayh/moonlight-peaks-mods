@@ -41,14 +41,14 @@ dotnet build SkipIntro/MoonlightPeaks.SkipIntro.csproj
 | [`NightfallKit`](./NightfallKit/) | Sleep in your coffin from anywhere (go home, sleep, optionally teleport back, with a bat-form transition) and automatic save backups with restore at launch. Never saves outside the game's night-end sequence ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/159)) |
 | [`HairstyleLoader`](./HairstyleLoader/) | Adds new hairstyles from pack folders to character creation and the wardrobe, with Hair Colors and idle sway; includes a Blender add-on for making packs ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/160)) |
 | [`HairPackTools`](./HairPackTools/) | **Not a mod.** Scripts shared by the hairstyle packs: building hair in Blender and painting icons in the game's style |
-| [`HighPonytailHair`](./HighPonytailHair/) | High Ponytail, a long, full ponytail with a near-black to deep red gradient. A Hairstyle Loader pack (not released yet) |
+| [`HighPonytailHair`](./HighPonytailHair/) | High Ponytail, a long, full ponytail with a near-black to deep red gradient. A Hairstyle Loader pack ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/166)) |
 | [`LeanBody`](./LeanBody/) | Slimmer player body (narrower waist, broader shoulders, slimmer legs) with refitted outfits. A Player Body Loader pack, built locally from your own game files (in development) |
 | [`LaunchTimer`](./LaunchTimer/) | Records a timestamped startup timeline to find what slows game launch |
 | [`PlayerBodyLoader`](./PlayerBodyLoader/) | Loads body packs that change the player's body shape and refit clothing to match, in gameplay, character creation and the wardrobe (in development) |
 | [`PortraitPackLoader`](./PortraitPackLoader/) | Loads Serena-format portrait packs (Serena's Portrait Replacer replacement) ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/157)) |
 | [`OptInGenderCreation`](./OptInGenderCreation/) | Character creation style filter |
 | [`SaveInfo`](./SaveInfo/) | Save file info plugin |
-| [`SideBraidHair`](./SideBraidHair/) | Side Braid, a thick braid over the left shoulder with a plum-to-pink gradient. A Hairstyle Loader pack (not released yet) |
+| [`SideBraidHair`](./SideBraidHair/) | Side Braid, a thick braid over the left shoulder with a plum-to-pink gradient. A Hairstyle Loader pack ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/165)) |
 | [`SkipIntro`](./SkipIntro/) | Skips the intro sequence |
 | [`WolfCutHair`](./WolfCutHair/) | Wolf Cut, a long layered hairstyle with a navy-to-teal gradient. A Hairstyle Loader pack ([Nexus](https://www.nexusmods.com/moonlightpeaks/mods/161)) |
 

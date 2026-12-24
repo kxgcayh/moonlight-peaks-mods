@@ -83,6 +83,6 @@ Don't change the pack ID. The game uses it to remember which hairstyle a save ha
 
 ## Status
 
-- Not released yet.
+- 0.1.0 was released on [Nexus Mods](https://www.nexusmods.com/moonlightpeaks/mods/165) on 2026-12-25.
 - Tested in game 1.3.9 on macOS: it loads and equips, and the braid rests over the left shoulder. Windows is untested.
 - In Blender checks no scalp shows and the braid clears a test dress. Other outfits, capes and high collars have not been checked one by one.

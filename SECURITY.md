@@ -4,8 +4,10 @@ This page covers the mods published on Nexus Mods:
 
 - [FastLaunch](https://www.nexusmods.com/moonlightpeaks/mods/158)
 - [HairstyleLoader](https://www.nexusmods.com/moonlightpeaks/mods/160)
+- [HighPonytailHair](https://www.nexusmods.com/moonlightpeaks/mods/166), a content pack for HairstyleLoader
 - [NightfallKit](https://www.nexusmods.com/moonlightpeaks/mods/159)
 - [PortraitPackLoader](https://www.nexusmods.com/moonlightpeaks/mods/157)
+- [SideBraidHair](https://www.nexusmods.com/moonlightpeaks/mods/165), a content pack for HairstyleLoader
 - [WolfCutHair](https://www.nexusmods.com/moonlightpeaks/mods/161), a content pack for HairstyleLoader
 
 Other folders in this repository are in development or are local tools, and this page makes no promises about them.
@@ -26,8 +28,10 @@ Besides its BepInEx config file in `BepInEx/config/`, each mod writes only these
 
 - **FastLaunch:** nothing.
 - **HairstyleLoader:** nothing, and it has no config file. It only reads packs from `BepInEx/plugins/HairstyleLoader/Packs/`.
+- **HighPonytailHair:** nothing. It contains no code, only `pack.json`, `hair.mesh` and `icon.png`, which HairstyleLoader reads.
 - **NightfallKit:** save backups in `BepInEx/NightfallKit/SaveBackups/`.
 - **PortraitPackLoader:** a key dump, `DetectedPortraitKeys.txt`, next to the portrait packs folder.
+- **SideBraidHair:** nothing. It contains no code, only `pack.json`, `hair.mesh` and `icon.png`, which HairstyleLoader reads.
 - **WolfCutHair:** nothing. It contains no code, only `pack.json`, `hair.mesh` and `icon.png`, which HairstyleLoader reads.
 
 HairstyleLoader's optional Blender add-on (`hairstyle_pack-*.zip`) runs inside Blender, not the game, and is not covered by this page. It writes the pack files you export, to the folder you choose.
